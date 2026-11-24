@@ -56,9 +56,9 @@
 
 .text-field, .password-field {
     -fx-background-color: white;
-    -fx-border-color: #8493A1;
-    -fx-border-radius: 12;
-    -fx-background-radius: 12;
+    -fx-border-color: #DDE5EC;
+    -fx-border-radius: 14;
+    -fx-background-radius: 14;
     -fx-pref-height: 52px;
     -fx-padding: 0 16 0 16;
     -fx-text-fill: #14202B;
@@ -231,4 +231,50 @@
 .list-cell:filled:selected, .list-cell:filled:hover {
     -fx-background-color: #E3ECF3;
     -fx-text-fill: #14202B;
+}
+
+/* Log in screen */
+.logo-badge {
+    -fx-background-color: #0B3C5D;
+    -fx-background-radius: 16;
+    -fx-min-width: 56px;
+    -fx-min-height: 56px;
+    -fx-pref-width: 56px;
+    -fx-pref-height: 56px;
+}
+
+.brand-tagline {
+    -fx-font-size: 14px;
+    -fx-text-fill: #5B6B7A;
+}
+
+.navy-button {
+    -fx-background-color: #0B3C5D;
+    -fx-background-radius: 14;
+    -fx-text-fill: white;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-pref-height: 56px;
+    -fx-cursor: hand;
+}
+
+.navy-button:hover, .navy-button:pressed {
+    -fx-background-color: #082B43;
+}
+
+.inline-link {
+    -fx-background-color: transparent;
+    -fx-text-fill: #0B3C5D;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-underline: true;
+    -fx-padding: 0;
+    -fx-min-height: 44px;
+    -fx-cursor: hand;
+}
+
+.icon-button {
+    -fx-background-color: transparent;
+    -fx-padding: 0 14 0 14;
+    -fx-cursor: hand;
 }
