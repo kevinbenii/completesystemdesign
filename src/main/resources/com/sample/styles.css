@@ -278,3 +278,80 @@
     -fx-padding: 0 14 0 14;
     -fx-cursor: hand;
 }
+
+/* Create account steps */
+.step-bar {
+    -fx-background-color: #DDE5EC;
+    -fx-background-radius: 3;
+    -fx-min-height: 4px;
+    -fx-pref-height: 4px;
+    -fx-max-height: 4px;
+}
+
+.step-bar-done {
+    -fx-background-color: #0B3C5D;
+}
+
+.step-label {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #0B3C5D;
+}
+
+.back-link {
+    -fx-background-color: transparent;
+    -fx-text-fill: #0B3C5D;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-padding: 0;
+    -fx-min-height: 44px;
+    -fx-cursor: hand;
+}
+
+.outline-button {
+    -fx-background-color: white;
+    -fx-border-color: #0B3C5D;
+    -fx-border-radius: 14;
+    -fx-background-radius: 14;
+    -fx-text-fill: #0B3C5D;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-pref-height: 52px;
+    -fx-cursor: hand;
+}
+
+.outline-button:hover {
+    -fx-background-color: #EAF1F6;
+}
+
+.member-card {
+    -fx-background-color: white;
+    -fx-border-color: #DDE5EC;
+    -fx-border-radius: 14;
+    -fx-background-radius: 14;
+    -fx-padding: 14 8 14 16;
+}
+
+.member-card-alert {
+    -fx-border-color: #DDE5EC #DDE5EC #DDE5EC #C2410C;
+    -fx-border-width: 1 1 1 5;
+}
+
+.member-name {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #14202B;
+}
+
+.member-detail {
+    -fx-font-size: 14px;
+    -fx-text-fill: #5B6B7A;
+}
+
+.combo-box {
+    -fx-background-color: white;
+    -fx-border-color: #DDE5EC;
+    -fx-border-radius: 14;
+    -fx-background-radius: 14;
+    -fx-pref-height: 52px;
+}
