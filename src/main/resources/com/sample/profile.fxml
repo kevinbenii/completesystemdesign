@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.net.URL?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane styleClass="screen" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.ProfileController">
+   <center>
+      <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="screen-scroll">
+         <content>
+            <VBox spacing="16" styleClass="screen">
+               <padding>
+                  <Insets bottom="20" left="20" right="20" top="24" />
+               </padding>
+               <Label styleClass="title" text="Profile" />
+               <VBox spacing="4" styleClass="member-card">
+                  <Label fx:id="nameLabel" styleClass="member-name" />
+                  <Label fx:id="phoneLabel" styleClass="member-detail" />
+                  <Label fx:id="addressLabel" styleClass="member-detail" wrapText="true" />
+               </VBox>
+               <Label styleClass="section-title" text="Household" />
+               <VBox fx:id="householdList" spacing="10" />
+               <Button maxWidth="Infinity" onAction="#handleLogout" styleClass="outline-button" text="Log out" />
+            </VBox>
+         </content>
+      </ScrollPane>
+   </center>
+   <bottom>
+      <HBox fx:id="nav" />
+   </bottom>
+   <stylesheets>
+      <URL value="@styles.css" />
+   </stylesheets>
+</BorderPane>
