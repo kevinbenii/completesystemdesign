@@ -509,3 +509,45 @@
     -fx-font-size: 15px;
     -fx-text-fill: #B91C1C;
 }
+
+/* Request details */
+.details-text {
+    -fx-font-size: 17px;
+    -fx-text-fill: #14202B;
+}
+
+.step-done-text {
+    -fx-font-size: 16px;
+    -fx-text-fill: #14202B;
+}
+
+.volunteer-card {
+    -fx-background-color: white;
+    -fx-border-color: #DDE5EC #DDE5EC #DDE5EC #0B3C5D;
+    -fx-border-width: 1 1 1 5;
+    -fx-border-radius: 14;
+    -fx-background-radius: 14;
+    -fx-padding: 16;
+}
+
+.volunteer-name {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #0B3C5D;
+}
+
+.cancel-button {
+    -fx-background-color: white;
+    -fx-border-color: #B91C1C;
+    -fx-border-radius: 14;
+    -fx-background-radius: 14;
+    -fx-text-fill: #B91C1C;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-pref-height: 52px;
+    -fx-cursor: hand;
+}
+
+.cancel-button:hover {
+    -fx-background-color: #FDECEC;
+}

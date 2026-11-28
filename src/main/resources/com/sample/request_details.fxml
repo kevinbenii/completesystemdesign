@@ -1,27 +1,53 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import java.net.URL?>
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.SVGPath?>
 
 <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="screen-scroll" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.RequestDetailsController">
    <content>
       <VBox spacing="12" styleClass="screen">
          <padding>
-            <Insets bottom="32" left="24" right="24" top="24" />
+            <Insets bottom="32" left="24" right="24" top="16" />
          </padding>
-         <Button onAction="#handleBack" styleClass="link-button" text="Home" />
+         <Button alignment="CENTER_LEFT" onAction="#handleBack" styleClass="back-link" text="←  Home" />
          <Label fx:id="titleLabel" styleClass="title" wrapText="true" />
-         <Label fx:id="statusLabel" styleClass="status-chip" />
-         <Label fx:id="detailsLabel" styleClass="card-text" wrapText="true" />
-         <VBox spacing="6" styleClass="card">
-            <Label fx:id="helpLabel" styleClass="card-text" wrapText="true" />
-            <Label fx:id="locationLabel" styleClass="card-text" wrapText="true" />
+         <Label fx:id="metaLabel" styleClass="member-detail" />
+         <HBox>
+            <Label fx:id="statusLabel" styleClass="status-pill, status-pill-active" />
+         </HBox>
+         <Label fx:id="detailsLabel" styleClass="details-text" wrapText="true" />
+         <VBox spacing="10" styleClass="location-card">
+            <HBox alignment="TOP_LEFT" spacing="12">
+               <SVGPath content="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z M12 7a3 3 0 1 0 0 6 3 3 0 0 0 0-6z" fill="transparent" stroke="#0B3C5D" strokeLineCap="ROUND" strokeLineJoin="ROUND" strokeWidth="2" />
+               <Label fx:id="addressLabel" styleClass="details-text" wrapText="true" />
+            </HBox>
+            <HBox alignment="TOP_LEFT" spacing="12">
+               <SVGPath content="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2 M9 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8z M22 21v-2a4 4 0 0 0-3-3.87 M16 3.13a4 4 0 0 1 0 7.75" fill="transparent" stroke="#0B3C5D" strokeLineCap="ROUND" strokeLineJoin="ROUND" strokeWidth="2" />
+               <Label fx:id="householdLabel" styleClass="member-detail" wrapText="true" />
+            </HBox>
          </VBox>
-         <Button maxWidth="Infinity" onAction="#handleViewMap" styleClass="primary-button" text="View map" />
-         <Button maxWidth="Infinity" onAction="#handleCancel" styleClass="danger-button" text="Cancel request" />
+         <Label styleClass="section-title" text="Request progress">
+            <VBox.margin>
+               <Insets top="8" />
+            </VBox.margin>
+         </Label>
+         <VBox fx:id="progressBox" />
+         <HBox fx:id="volunteerCard" alignment="CENTER_LEFT" spacing="14" styleClass="volunteer-card">
+            <VBox.margin>
+               <Insets top="12" />
+            </VBox.margin>
+         </HBox>
+         <Button maxWidth="Infinity" onAction="#handleViewMap" styleClass="outline-button" text="View map" />
+         <Button fx:id="cancelButton" maxWidth="Infinity" onAction="#handleCancel" styleClass="cancel-button" text="Cancel request" />
       </VBox>
    </content>
+   <stylesheets>
+      <URL value="@styles.css" />
+   </stylesheets>
 </ScrollPane>
