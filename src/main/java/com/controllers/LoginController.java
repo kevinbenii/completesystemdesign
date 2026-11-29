@@ -63,6 +63,12 @@ public class LoginController {
         App.show("create_account");
     }
 
+    /** Opens the volunteer sign up screen */
+    @FXML
+    private void handleBecomeVolunteer() {
+        App.show("volunteer_signup");
+    }
+
     private void showError(String message) {
         errorLabel.setText(message);
         errorLabel.setVisible(true);

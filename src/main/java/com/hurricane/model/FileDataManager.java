@@ -211,7 +211,14 @@ public class FileDataManager extends DataManager {
 				admin.setAdminId((String) json.get(ADMIN_ID));
 			return admin;
 		case ROLE_VOLUNTEER:
-			return new Volunteer(username, password, phoneNumber, location, parseSkills(getArray(json, SKILLS)));
+			Volunteer volunteer = new Volunteer(username, password, phoneNumber, location,
+					parseSkills(getArray(json, SKILLS)));
+			// Older files do not have these two, so the defaults stay
+			if (json.get(TRAVEL_MILES) != null)
+				volunteer.setTravelMiles(((Number) json.get(TRAVEL_MILES)).intValue());
+			if (json.get(AVAILABLE_TODAY) != null)
+				volunteer.setAvailableToday((Boolean) json.get(AVAILABLE_TODAY));
+			return volunteer;
 		case ROLE_SHELTER_STAFF:
 			return new ShelterStaff(username, password, phoneNumber, location, (String) json.get(SHELTER_ID));
 		default:
@@ -390,6 +397,8 @@ public class FileDataManager extends DataManager {
 		} else if (user instanceof Volunteer) {
 			json.put(ROLE, ROLE_VOLUNTEER);
 			json.put(SKILLS, skillsToJson(((Volunteer) user).getSkills()));
+			json.put(TRAVEL_MILES, ((Volunteer) user).getTravelMiles());
+			json.put(AVAILABLE_TODAY, ((Volunteer) user).isAvailableToday());
 		} else if (user instanceof ShelterStaff) {
 			json.put(ROLE, ROLE_SHELTER_STAFF);
 			json.put(SHELTER_ID, ((ShelterStaff) user).getShelterId());

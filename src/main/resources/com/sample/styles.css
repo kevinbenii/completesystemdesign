@@ -551,3 +551,37 @@
 .cancel-button:hover {
     -fx-background-color: #FDECEC;
 }
+
+/* Volunteer sign up */
+.pill-toggle {
+    -fx-background-color: white;
+    -fx-border-color: #DDE5EC;
+    -fx-border-radius: 14;
+    -fx-background-radius: 14;
+    -fx-text-fill: #0B3C5D;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-pref-height: 52px;
+    -fx-padding: 0 20 0 20;
+    -fx-cursor: hand;
+}
+
+.pill-toggle:selected {
+    -fx-background-color: #0B3C5D;
+    -fx-border-color: #0B3C5D;
+    -fx-text-fill: white;
+}
+
+.notice-card {
+    -fx-background-color: #FDEFD9;
+    -fx-border-color: #F2D9A8;
+    -fx-border-radius: 14;
+    -fx-background-radius: 14;
+    -fx-padding: 16;
+}
+
+.notice-title {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #0B3C5D;
+}

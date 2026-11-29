@@ -56,6 +56,10 @@
       <Label styleClass="subtitle" text="New here?" />
       <Button onAction="#handleCreateAccount" styleClass="inline-link" text="Create account" />
    </HBox>
+   <HBox alignment="CENTER" spacing="6">
+      <Label styleClass="subtitle" text="Want to help?" />
+      <Button onAction="#handleBecomeVolunteer" styleClass="inline-link" text="Become a volunteer" />
+   </HBox>
    <Region VBox.vgrow="ALWAYS" />
    <HBox alignment="TOP_LEFT" spacing="10">
       <SVGPath content="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" fill="transparent" stroke="#5B6B7A" strokeLineCap="ROUND" strokeLineJoin="ROUND" strokeWidth="2" />
