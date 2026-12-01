@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.net.URL?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.ToggleButton?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.web.WebView?>
+
+<BorderPane styleClass="screen" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.SheltersController">
+   <center>
+      <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="screen-scroll">
+         <content>
+            <VBox spacing="14" styleClass="screen">
+               <padding>
+                  <Insets bottom="24" left="24" right="24" top="16" />
+               </padding>
+               <Button alignment="CENTER_LEFT" onAction="#handleBack" styleClass="back-link" text="←  Home" />
+               <Label styleClass="title" text="Nearby shelters" />
+               <Label fx:id="householdLabel" styleClass="subtitle" wrapText="true" />
+               <HBox spacing="12">
+                  <ToggleButton fx:id="listToggle" maxWidth="Infinity" styleClass="pill-toggle" text="List" HBox.hgrow="ALWAYS" />
+                  <ToggleButton fx:id="mapToggle" maxWidth="Infinity" styleClass="pill-toggle" text="Map" HBox.hgrow="ALWAYS" />
+               </HBox>
+               <Label fx:id="emptyLabel" managed="false" styleClass="subtitle" text="No shelters within 50 miles of your address." visible="false" wrapText="true" />
+               <VBox fx:id="listBox" spacing="14" />
+               <VBox fx:id="mapBox" managed="false" spacing="14" visible="false">
+                  <WebView fx:id="webView" minHeight="340" prefHeight="340" />
+                  <VBox fx:id="featuredHolder" />
+                  <Button maxWidth="Infinity" onAction="#handleDirections" styleClass="navy-button" text="Get directions" />
+               </VBox>
+            </VBox>
+         </content>
+      </ScrollPane>
+   </center>
+   <bottom>
+      <HBox fx:id="nav" />
+   </bottom>
+   <stylesheets>
+      <URL value="@styles.css" />
+   </stylesheets>
+</BorderPane>

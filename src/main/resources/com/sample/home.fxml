@@ -32,6 +32,7 @@
                </HBox>
                <fx:include fx:id="storm" source="storm_card.fxml" />
                <Button maxWidth="Infinity" onAction="#handleRequestHelp" styleClass="primary-button" text="Request help" />
+               <Button maxWidth="Infinity" onAction="#handleFindShelter" styleClass="outline-button" text="Find a shelter" />
                <HBox alignment="BASELINE_LEFT">
                   <Label styleClass="section-title" text="Your requests" />
                   <Region HBox.hgrow="ALWAYS" />

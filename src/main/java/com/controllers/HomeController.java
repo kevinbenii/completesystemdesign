@@ -58,6 +58,12 @@ public class HomeController {
         App.show("create_request");
     }
 
+    // Opens the nearby shelters screen
+    @FXML
+    private void handleFindShelter() {
+        App.show("shelters");
+    }
+
     /** A tappable card for one request */
     private HBox requestCard(ReliefRequest request) {
         ReliefRequestStatus status = request.getStatus();
