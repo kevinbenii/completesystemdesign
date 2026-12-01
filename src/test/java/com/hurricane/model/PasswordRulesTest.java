@@ -33,6 +33,12 @@ import static org.junit.Assert.assertTrue;
  * | hasSpecial, has one          | A symbol should be found               |
  * | hasSpecial, none             | No symbol should fail                  |
  * | hasSpecial, null             | Null should fail, not crash            |
+ * | matches, same text           | Two equal passwords should match       |
+ * | matches, different text      | Different passwords should not match   |
+ * | matches, different case      | Case matters, so it should not match   |
+ * | matches, confirm empty       | An empty confirm box should not match  |
+ * | matches, both empty          | Nothing typed yet should not match     |
+ * | matches, null                | Null should fail, not crash            |
  * +------------------------------+----------------------------------------+
  *
  * @author Kevin Beni
@@ -137,5 +143,35 @@ public class PasswordRulesTest {
     @Test
     public void testHasSpecialNullIsFalse() {
         assertFalse(PasswordRules.hasSpecial(null));
+    }
+
+    @Test
+    public void testMatchesSameTextIsTrue() {
+        assertTrue(PasswordRules.matches("Hurricane#2026", "Hurricane#2026"));
+    }
+
+    @Test
+    public void testMatchesDifferentTextIsFalse() {
+        assertFalse(PasswordRules.matches("Hurricane#2026", "Hurricane#2025"));
+    }
+
+    @Test
+    public void testMatchesDifferentCaseIsFalse() {
+        assertFalse(PasswordRules.matches("Hurricane#2026", "hurricane#2026"));
+    }
+
+    @Test
+    public void testMatchesEmptyConfirmIsFalse() {
+        assertFalse(PasswordRules.matches("Hurricane#2026", ""));
+    }
+
+    @Test
+    public void testMatchesBothEmptyIsFalse() {
+        assertFalse(PasswordRules.matches("", ""));
+    }
+
+    @Test
+    public void testMatchesNullIsFalse() {
+        assertFalse(PasswordRules.matches(null, null));
     }
 }
