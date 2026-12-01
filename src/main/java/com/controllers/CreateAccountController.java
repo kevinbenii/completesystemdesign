@@ -96,7 +96,7 @@ public class CreateAccountController {
         stateBox.setValue("SC");
         petTypeBox.getItems().addAll("Dog", "Cat", "Other");
         petTypeBox.setValue("Dog");
-        rulesBox.getChildren().add(UiHelper.passwordRequirements(passwordField));
+        rulesBox.getChildren().add(UiHelper.passwordRequirements(passwordField, confirmField));
         showStep(1);
     }
 
@@ -178,7 +178,7 @@ public class CreateAccountController {
             showError("Your password doesn't meet the requirements.");
             return false;
         }
-        if (!passwordField.getText().equals(confirmField.getText())) {
+        if (!PasswordRules.matches(passwordField.getText(), confirmField.getText())) {
             showError("Passwords do not match.");
             return false;
         }

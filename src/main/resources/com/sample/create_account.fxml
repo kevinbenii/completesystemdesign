@@ -33,9 +33,9 @@
             <TextField fx:id="usernameField" />
             <Label styleClass="field-label" text="Password" />
             <PasswordField fx:id="passwordField" />
-            <VBox fx:id="rulesBox" />
             <Label styleClass="field-label" text="Confirm password" />
             <PasswordField fx:id="confirmField" />
+            <VBox fx:id="rulesBox" />
             <Label styleClass="field-label" text="Phone number" />
             <TextField fx:id="phoneField" promptText="(843) 555-0142" />
          </VBox>

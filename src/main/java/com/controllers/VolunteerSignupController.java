@@ -43,6 +43,8 @@ public class VolunteerSignupController {
     @FXML
     private PasswordField passwordField;
     @FXML
+    private PasswordField confirmField;
+    @FXML
     private VBox rulesBox;
     @FXML
     private TextField phoneField;
@@ -79,7 +81,7 @@ public class VolunteerSignupController {
         availabilityBox.getChildren().addAll(yes, no);
         HBox.setHgrow(yes, Priority.ALWAYS);
         HBox.setHgrow(no, Priority.ALWAYS);
-        rulesBox.getChildren().add(UiHelper.passwordRequirements(passwordField));
+        rulesBox.getChildren().add(UiHelper.passwordRequirements(passwordField, confirmField));
         showStep(1);
     }
 
@@ -94,6 +96,10 @@ public class VolunteerSignupController {
             }
             if (PasswordRules.check(passwordField.getText()) != null) {
                 showError("Your password doesn't meet the requirements.");
+                return;
+            }
+            if (!PasswordRules.matches(passwordField.getText(), confirmField.getText())) {
+                showError("Passwords do not match.");
                 return;
             }
             if (phoneField.getText().trim().isEmpty()) {
