@@ -2,24 +2,13 @@ package com.controllers;
 
 import java.util.ArrayList;
 
-import com.hurricane.model.Location;
-import com.hurricane.model.Server;
-import com.hurricane.model.Skill;
-import com.hurricane.model.Volunteer;
+import com.hurricane.model.*;
 import com.sample.App;
 
 import javafx.fxml.FXML;
-import javafx.scene.control.Button;
-import javafx.scene.control.Label;
-import javafx.scene.control.PasswordField;
-import javafx.scene.control.TextField;
-import javafx.scene.control.ToggleButton;
-import javafx.scene.control.ToggleGroup;
-import javafx.scene.layout.FlowPane;
-import javafx.scene.layout.HBox;
-import javafx.scene.layout.Priority;
-import javafx.scene.layout.Region;
-import javafx.scene.layout.VBox;
+import javafx.scene.Node;
+import javafx.scene.control.*;
+import javafx.scene.layout.*;
 
 /**
  * Controls the volunteer sign up screen, which has two steps:
@@ -123,7 +112,7 @@ public class VolunteerSignupController {
 
     private void createAccount() {
         ArrayList<Skill> skills = new ArrayList<Skill>();
-        for (javafx.scene.Node node : skillBox.getChildren()) {
+        for (Node node : skillBox.getChildren()) {
             ToggleButton button = (ToggleButton) node;
             if (button.isSelected()) {
                 skills.add((Skill) button.getUserData());
@@ -140,7 +129,8 @@ public class VolunteerSignupController {
         volunteer.setAvailableToday((Boolean) availability.getSelectedToggle().getUserData());
 
         if (Server.getInstance().registerUser(volunteer)) {
-            App.show("login");
+            Server.getInstance().login(volunteer.getUsername(), volunteer.getPassword());
+            App.show("volunteer_home");
         } else {
             showStep(1);
             showError("Could not create the account. Try another username.");

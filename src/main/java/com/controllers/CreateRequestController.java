@@ -2,23 +2,12 @@ package com.controllers;
 
 import java.util.ArrayList;
 
-import com.hurricane.model.FamilyMember;
-import com.hurricane.model.Pet;
-import com.hurricane.model.ReliefRequest;
-import com.hurricane.model.Server;
-import com.hurricane.model.Skill;
-import com.hurricane.model.User;
-import com.hurricane.model.Victim;
+import com.hurricane.model.*;
 import com.sample.App;
 
 import javafx.fxml.FXML;
-import javafx.scene.control.Label;
-import javafx.scene.control.TextArea;
-import javafx.scene.control.TextField;
-import javafx.scene.control.ToggleButton;
-import javafx.scene.control.ToggleGroup;
-import javafx.scene.layout.GridPane;
-import javafx.scene.layout.Priority;
+import javafx.scene.control.*;
+import javafx.scene.layout.*;
 
 /**
  * Controls the create relief request screen.
@@ -61,7 +50,7 @@ public class CreateRequestController {
             typeGrid.add(button, i % 2, i / 2);
         }
         // Both columns share the width evenly
-        javafx.scene.layout.ColumnConstraints column = new javafx.scene.layout.ColumnConstraints();
+        ColumnConstraints column = new ColumnConstraints();
         column.setPercentWidth(50);
         typeGrid.getColumnConstraints().addAll(column, column);
 

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.net.URL?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane styleClass="screen" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.VolunteerProfileController">
+   <center>
+      <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="screen-scroll">
+         <content>
+            <VBox spacing="16" styleClass="screen">
+               <padding>
+                  <Insets bottom="20" left="20" right="20" top="24" />
+               </padding>
+               <Label styleClass="title" text="Volunteer profile" />
+               <VBox spacing="6" styleClass="profile-header">
+                  <Label fx:id="nameLabel" styleClass="profile-name" />
+                  <Label fx:id="contactLabel" styleClass="profile-detail" />
+                  <Label fx:id="placeLabel" styleClass="profile-detail" />
+               </VBox>
+               <VBox spacing="8" styleClass="info-card, info-card-navy">
+                  <Label styleClass="request-title" text="Your skills" />
+                  <Label fx:id="skillsLabel" styleClass="details-text" wrapText="true" />
+                  <Label fx:id="distanceLabel" styleClass="member-detail" />
+               </VBox>
+               <VBox spacing="8" styleClass="info-card, info-card-green">
+                  <Label styleClass="request-title" text="Availability" />
+                  <HBox alignment="CENTER_LEFT">
+                     <Label fx:id="statusLabel" styleClass="available-text" wrapText="true" />
+                     <Region HBox.hgrow="ALWAYS" />
+                     <ToggleButton fx:id="availableToggle" onAction="#handleAvailability" styleClass="switch-toggle" />
+                  </HBox>
+                  <Label fx:id="hoursLabel" styleClass="member-detail" wrapText="true" />
+               </VBox>
+               <Button maxWidth="Infinity" onAction="#handleLogout" styleClass="outline-button" text="Log out" />
+            </VBox>
+         </content>
+      </ScrollPane>
+   </center>
+   <bottom>
+      <fx:include fx:id="nav" source="volunteer_nav.fxml" />
+   </bottom>
+   <stylesheets>
+      <URL value="@styles.css" />
+   </stylesheets>
+</BorderPane>

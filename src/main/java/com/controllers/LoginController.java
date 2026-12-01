@@ -1,12 +1,11 @@
 package com.controllers;
 
 import com.hurricane.model.Server;
+import com.hurricane.model.Volunteer;
 import com.sample.App;
 
 import javafx.fxml.FXML;
-import javafx.scene.control.Label;
-import javafx.scene.control.PasswordField;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 import javafx.scene.shape.SVGPath;
 
 /**
@@ -40,7 +39,8 @@ public class LoginController {
             return;
         }
         if (Server.getInstance().login(username, password)) {
-            App.show("home");
+            // Volunteers have their own home screen
+            App.show(Server.getInstance().getCurrentUser() instanceof Volunteer ? "volunteer_home" : "home");
         } else {
             showError("Username or password is incorrect.");
         }

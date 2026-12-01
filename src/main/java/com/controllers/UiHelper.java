@@ -2,28 +2,17 @@ package com.controllers;
 
 import java.util.ArrayList;
 
-import com.hurricane.model.Hurricane;
-import com.hurricane.model.ReliefRequest;
-import com.hurricane.model.Server;
-import com.hurricane.model.Skill;
-import com.hurricane.model.User;
-import com.hurricane.model.Victim;
+import com.hurricane.model.*;
 import com.sample.App;
 
-import javafx.geometry.Pos;
-import javafx.scene.control.Button;
-import javafx.scene.control.Label;
-import javafx.scene.layout.HBox;
-import javafx.scene.layout.Priority;
-import javafx.scene.layout.Region;
-import javafx.scene.layout.StackPane;
-import javafx.scene.layout.VBox;
+import javafx.scene.control.*;
+import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
-import javafx.scene.shape.SVGPath;
+import javafx.scene.shape.*;
 
 /**
  * Small pieces the screens share: icons, the bottom navigation bar,
- * the storm alert card and plain-words text for the data.
+ * finding the storm for a user and plain-words text for the data.
  */
 public final class UiHelper {
     public static final String ICON_HOME = "M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8 M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z";
@@ -33,9 +22,6 @@ public final class UiHelper {
     public static final String ICON_CHEVRON = "M9 18l6-6-6-6";
     public static final String ICON_CLOCK = "M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z M12 6v6l4 2";
     public static final String ICON_CHECK = "M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z M9 12l2 2 4-4";
-
-    private static final String[] SEVERITY = { "#A16207", "#B45309", "#C2410C", "#B91C1C", "#7F1D1D" };
-    private static final String[] SEVERITY_WORD = { "Minor", "Moderate", "Major", "Severe", "Catastrophic" };
 
     private UiHelper() {
     }
@@ -47,8 +33,8 @@ public final class UiHelper {
         icon.setFill(null);
         icon.setStroke(Color.web(color));
         icon.setStrokeWidth(2);
-        icon.setStrokeLineCap(javafx.scene.shape.StrokeLineCap.ROUND);
-        icon.setStrokeLineJoin(javafx.scene.shape.StrokeLineJoin.ROUND);
+        icon.setStrokeLineCap(StrokeLineCap.ROUND);
+        icon.setStrokeLineJoin(StrokeLineJoin.ROUND);
         return icon;
     }
 
@@ -90,54 +76,6 @@ public final class UiHelper {
         return nearest;
     }
 
-    /** The orange storm alert card with a category badge and a five-step bar */
-    public static VBox stormCard(Hurricane storm) {
-        int category = storm.getCategory();
-        String color = SEVERITY[category - 1];
-
-        Label cat = new Label("CAT");
-        cat.setStyle("-fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold;");
-        Label number = new Label(String.valueOf(category));
-        number.setStyle("-fx-text-fill: white; -fx-font-size: 34px; -fx-font-weight: bold;");
-        VBox badgeText = new VBox(-4, cat, number);
-        badgeText.setAlignment(Pos.CENTER);
-        StackPane badge = new StackPane(badgeText);
-        badge.setMinSize(68, 68);
-        badge.setMaxSize(68, 68);
-        badge.setStyle("-fx-background-color: " + color + "; -fx-background-radius: 14;");
-
-        Label heading = new Label("Storm alert · " + SEVERITY_WORD[category - 1]);
-        heading.setStyle("-fx-text-fill: #9A3412; -fx-font-size: 15px; -fx-font-weight: bold;");
-        String place = storm.getLocation().getCity();
-        Label name = new Label("Hurricane near " + place);
-        name.setWrapText(true);
-        name.setStyle("-fx-text-fill: #0B3C5D; -fx-font-size: 22px; -fx-font-weight: bold;");
-        Label wind = new Label(Math.round(storm.getWindSpeed()) + " mph winds");
-        wind.getStyleClass().add("subtitle");
-        VBox text = new VBox(0, heading, name, wind);
-        HBox.setHgrow(text, Priority.ALWAYS);
-
-        HBox top = new HBox(14, badge, text);
-        top.setAlignment(Pos.CENTER_LEFT);
-
-        HBox bar = new HBox(8);
-        for (int i = 0; i < 5; i++) {
-            Region segment = new Region();
-            segment.setPrefHeight(10);
-            segment.setMinHeight(10);
-            segment.setStyle("-fx-background-radius: 5; -fx-background-color: "
-                    + (i < category ? SEVERITY[i] : "#DDE5EC") + ";");
-            HBox.setHgrow(segment, Priority.ALWAYS);
-            segment.setMaxWidth(Double.MAX_VALUE);
-            bar.getChildren().add(segment);
-        }
-
-        VBox card = new VBox(14, top, bar);
-        card.setStyle("-fx-background-color: #FFF4EA; -fx-border-color: #F2C9A5; -fx-border-radius: 16;"
-                + "-fx-background-radius: 16; -fx-padding: 16;");
-        return card;
-    }
-
     /**
      * Fills the bottom navigation bar. Victims get Home, Help, Requests and
      * Profile; the active tab is highlighted.
@@ -155,7 +93,7 @@ public final class UiHelper {
         boolean on = key.equals(active);
         String color = on ? "#0B3C5D" : "#5B6B7A";
         Button item = new Button(label, icon(iconPath, color));
-        item.setContentDisplay(javafx.scene.control.ContentDisplay.TOP);
+        item.setContentDisplay(ContentDisplay.TOP);
         item.setGraphicTextGap(4);
         item.setMaxWidth(Double.MAX_VALUE);
         HBox.setHgrow(item, Priority.ALWAYS);

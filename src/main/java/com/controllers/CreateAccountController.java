@@ -2,25 +2,15 @@ package com.controllers;
 
 import java.util.ArrayList;
 
-import com.hurricane.model.FamilyMember;
-import com.hurricane.model.Location;
-import com.hurricane.model.Pet;
-import com.hurricane.model.Server;
-import com.location.Address;
-import com.location.Coordinates;
-import com.location.MapTools;
+import com.hurricane.model.*;
+import com.location.*;
 import com.sample.App;
 
 import javafx.fxml.FXML;
-import javafx.scene.control.Button;
-import javafx.scene.control.ComboBox;
-import javafx.scene.control.Label;
-import javafx.scene.control.PasswordField;
-import javafx.scene.control.TextField;
-import javafx.scene.layout.HBox;
-import javafx.scene.layout.Priority;
-import javafx.scene.layout.Region;
-import javafx.scene.layout.VBox;
+import javafx.geometry.Pos;
+import javafx.scene.control.*;
+import javafx.scene.layout.*;
+import javafx.scene.paint.Color;
 import javafx.scene.shape.SVGPath;
 
 /**
@@ -302,7 +292,7 @@ public class CreateAccountController {
         SVGPath pencil = new SVGPath();
         pencil.setContent(PENCIL);
         pencil.setFill(null);
-        pencil.setStroke(javafx.scene.paint.Color.web("#0B3C5D"));
+        pencil.setStroke(Color.web("#0B3C5D"));
         pencil.setStrokeWidth(2);
         Button edit = new Button();
         edit.setGraphic(pencil);
@@ -313,7 +303,7 @@ public class CreateAccountController {
         Region spacer = new Region();
         HBox.setHgrow(spacer, Priority.ALWAYS);
         HBox card = new HBox(text, spacer, edit);
-        card.setAlignment(javafx.geometry.Pos.CENTER_LEFT);
+        card.setAlignment(Pos.CENTER_LEFT);
         card.getStyleClass().add("member-card");
         if (alert) {
             card.getStyleClass().add("member-card-alert");

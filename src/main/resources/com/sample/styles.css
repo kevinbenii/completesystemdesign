@@ -585,3 +585,148 @@
     -fx-font-weight: bold;
     -fx-text-fill: #0B3C5D;
 }
+
+/* Storm alert card on the home screen */
+.storm-card {
+    -fx-background-color: #FFF4EA;
+    -fx-border-color: #F2C9A5;
+    -fx-border-radius: 16;
+    -fx-background-radius: 16;
+    -fx-padding: 16;
+}
+
+.storm-badge {
+    -fx-background-radius: 14;
+    -fx-min-width: 68px;
+    -fx-min-height: 68px;
+    -fx-max-width: 68px;
+    -fx-max-height: 68px;
+}
+
+.storm-cat {
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+.storm-number {
+    -fx-text-fill: white;
+    -fx-font-size: 34px;
+    -fx-font-weight: bold;
+}
+
+.storm-heading {
+    -fx-text-fill: #9A3412;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+}
+
+.storm-name {
+    -fx-text-fill: #0B3C5D;
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+}
+
+.storm-seg {
+    -fx-background-color: #DDE5EC;
+    -fx-background-radius: 5;
+    -fx-min-height: 10px;
+    -fx-pref-height: 10px;
+}
+
+/* Hurricane category colors: 1 to 5 */
+.cat-1 { -fx-background-color: #A16207; }
+.cat-2 { -fx-background-color: #B45309; }
+.cat-3 { -fx-background-color: #C2410C; }
+.cat-4 { -fx-background-color: #B91C1C; }
+.cat-5 { -fx-background-color: #7F1D1D; }
+
+.seg-1 { -fx-background-color: #A16207; }
+.seg-2 { -fx-background-color: #B45309; }
+.seg-3 { -fx-background-color: #C2410C; }
+.seg-4 { -fx-background-color: #B91C1C; }
+.seg-5 { -fx-background-color: #7F1D1D; }
+
+/* Volunteer screens */
+.status-pill-urgent {
+    -fx-background-color: #FDECEC;
+    -fx-text-fill: #B91C1C;
+}
+
+.request-card-urgent {
+    -fx-border-color: #DDE5EC #DDE5EC #DDE5EC #B91C1C;
+    -fx-border-width: 1 1 1 5;
+}
+
+.nav-icon {
+    -fx-fill: transparent;
+    -fx-stroke: #5B6B7A;
+    -fx-stroke-width: 2;
+    -fx-stroke-line-cap: round;
+    -fx-stroke-line-join: round;
+}
+
+.nav-item-active .nav-icon {
+    -fx-stroke: #0B3C5D;
+}
+
+.profile-header {
+    -fx-background-color: #0B3C5D;
+    -fx-background-radius: 16;
+    -fx-padding: 20;
+}
+
+.profile-name {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+}
+
+.profile-detail {
+    -fx-font-size: 16px;
+    -fx-text-fill: #D6E4F0;
+}
+
+.info-card {
+    -fx-background-color: white;
+    -fx-border-color: #DDE5EC;
+    -fx-border-radius: 14;
+    -fx-background-radius: 14;
+    -fx-padding: 16;
+}
+
+.info-card-navy {
+    -fx-border-color: #DDE5EC #DDE5EC #DDE5EC #0B3C5D;
+    -fx-border-width: 1 1 1 5;
+}
+
+.info-card-green {
+    -fx-border-color: #DDE5EC #DDE5EC #DDE5EC #15803D;
+    -fx-border-width: 1 1 1 5;
+}
+
+.available-text {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #15803D;
+}
+
+.paused-text {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #5B6B7A;
+}
+
+.switch-toggle {
+    -fx-background-color: #8493A1;
+    -fx-background-radius: 999;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-min-width: 64px;
+    -fx-pref-height: 36px;
+    -fx-cursor: hand;
+}
+
+.switch-toggle:selected {
+    -fx-background-color: #15803D;
+}

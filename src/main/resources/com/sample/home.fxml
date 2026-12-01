@@ -30,7 +30,7 @@
                      <Label styleClass="subtitle" text="Tell us what you need and we will find help." wrapText="true" />
                   </VBox>
                </HBox>
-               <VBox fx:id="stormHolder" />
+               <fx:include fx:id="storm" source="storm_card.fxml" />
                <Button maxWidth="Infinity" onAction="#handleRequestHelp" styleClass="primary-button" text="Request help" />
                <HBox alignment="BASELINE_LEFT">
                   <Label styleClass="section-title" text="Your requests" />
