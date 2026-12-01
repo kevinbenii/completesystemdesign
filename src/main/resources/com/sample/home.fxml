@@ -30,7 +30,28 @@
                      <Label styleClass="subtitle" text="Tell us what you need and we will find help." wrapText="true" />
                   </VBox>
                </HBox>
-               <VBox fx:id="stormHolder" />
+               <VBox fx:id="stormCard" managed="false" spacing="14" styleClass="storm-card" visible="false">
+                  <HBox alignment="CENTER_LEFT" spacing="14">
+                     <StackPane fx:id="stormBadge" styleClass="storm-badge">
+                        <VBox alignment="CENTER" spacing="-4">
+                           <Label styleClass="storm-cat" text="CAT" />
+                           <Label fx:id="stormNumber" styleClass="storm-number" text="3" />
+                        </VBox>
+                     </StackPane>
+                     <VBox HBox.hgrow="ALWAYS">
+                        <Label fx:id="stormHeading" styleClass="storm-heading" text="Storm alert" />
+                        <Label fx:id="stormName" styleClass="storm-name" text="Hurricane" wrapText="true" />
+                        <Label fx:id="stormWind" styleClass="subtitle" text="" />
+                     </VBox>
+                  </HBox>
+                  <HBox fx:id="stormBar" spacing="8">
+                     <Region maxWidth="Infinity" styleClass="storm-seg" HBox.hgrow="ALWAYS" />
+                     <Region maxWidth="Infinity" styleClass="storm-seg" HBox.hgrow="ALWAYS" />
+                     <Region maxWidth="Infinity" styleClass="storm-seg" HBox.hgrow="ALWAYS" />
+                     <Region maxWidth="Infinity" styleClass="storm-seg" HBox.hgrow="ALWAYS" />
+                     <Region maxWidth="Infinity" styleClass="storm-seg" HBox.hgrow="ALWAYS" />
+                  </HBox>
+               </VBox>
                <Button maxWidth="Infinity" onAction="#handleRequestHelp" styleClass="primary-button" text="Request help" />
                <HBox alignment="BASELINE_LEFT">
                   <Label styleClass="section-title" text="Your requests" />

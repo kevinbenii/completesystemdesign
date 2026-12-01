@@ -13,16 +13,31 @@ import javafx.scene.control.Label;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
+import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 
 /**
  * Controls the victim home screen: greeting, storm alert and the victim's requests.
  */
 public class HomeController {
+    private static final String[] SEVERITY_WORD = { "Minor", "Moderate", "Major", "Severe", "Catastrophic" };
+
     @FXML
     private Label greetingLabel;
     @FXML
-    private VBox stormHolder;
+    private VBox stormCard;
+    @FXML
+    private StackPane stormBadge;
+    @FXML
+    private Label stormNumber;
+    @FXML
+    private Label stormHeading;
+    @FXML
+    private Label stormName;
+    @FXML
+    private Label stormWind;
+    @FXML
+    private HBox stormBar;
     @FXML
     private Label countLabel;
     @FXML
@@ -44,7 +59,7 @@ public class HomeController {
 
         Hurricane storm = UiHelper.findStorm(user);
         if (storm != null) {
-            stormHolder.getChildren().add(UiHelper.stormCard(storm));
+            showStorm(storm);
         }
 
         int count = 0;
@@ -57,6 +72,22 @@ public class HomeController {
         countLabel.setText(count + (count == 1 ? " request" : " requests"));
         emptyLabel.setVisible(count == 0);
         emptyLabel.setManaged(count == 0);
+    }
+
+    /** Fills in the storm alert card: category colors, words and the 5-step bar */
+    private void showStorm(Hurricane storm) {
+        int category = storm.getCategory();
+        stormBadge.getStyleClass().add("cat-" + category);
+        stormNumber.setText(String.valueOf(category));
+        stormHeading.setText("Storm alert · " + SEVERITY_WORD[category - 1]);
+        stormName.setText("Hurricane near " + storm.getLocation().getCity());
+        stormWind.setText(Math.round(storm.getWindSpeed()) + " mph winds");
+        // Color the first "category" segments; the rest stay grey
+        for (int i = 0; i < category; i++) {
+            stormBar.getChildren().get(i).getStyleClass().add("seg-" + (i + 1));
+        }
+        stormCard.setVisible(true);
+        stormCard.setManaged(true);
     }
 
     /** Opens the create request screen */

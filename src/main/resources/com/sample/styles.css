@@ -585,3 +585,64 @@
     -fx-font-weight: bold;
     -fx-text-fill: #0B3C5D;
 }
+
+/* Storm alert card on the home screen */
+.storm-card {
+    -fx-background-color: #FFF4EA;
+    -fx-border-color: #F2C9A5;
+    -fx-border-radius: 16;
+    -fx-background-radius: 16;
+    -fx-padding: 16;
+}
+
+.storm-badge {
+    -fx-background-radius: 14;
+    -fx-min-width: 68px;
+    -fx-min-height: 68px;
+    -fx-max-width: 68px;
+    -fx-max-height: 68px;
+}
+
+.storm-cat {
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+.storm-number {
+    -fx-text-fill: white;
+    -fx-font-size: 34px;
+    -fx-font-weight: bold;
+}
+
+.storm-heading {
+    -fx-text-fill: #9A3412;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+}
+
+.storm-name {
+    -fx-text-fill: #0B3C5D;
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+}
+
+.storm-seg {
+    -fx-background-color: #DDE5EC;
+    -fx-background-radius: 5;
+    -fx-min-height: 10px;
+    -fx-pref-height: 10px;
+}
+
+/* Hurricane category colors: 1 to 5 */
+.cat-1 { -fx-background-color: #A16207; }
+.cat-2 { -fx-background-color: #B45309; }
+.cat-3 { -fx-background-color: #C2410C; }
+.cat-4 { -fx-background-color: #B91C1C; }
+.cat-5 { -fx-background-color: #7F1D1D; }
+
+.seg-1 { -fx-background-color: #A16207; }
+.seg-2 { -fx-background-color: #B45309; }
+.seg-3 { -fx-background-color: #C2410C; }
+.seg-4 { -fx-background-color: #B91C1C; }
+.seg-5 { -fx-background-color: #7F1D1D; }
