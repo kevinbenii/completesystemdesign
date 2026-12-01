@@ -3,7 +3,9 @@ package com.hurricane.model;
 import org.junit.Test;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertTrue;
 
 /**
  * Tests for the password rules on new accounts.
@@ -20,6 +22,17 @@ import static org.junit.Assert.assertNull;
  * | No lowercase letter          | A lowercase letter is required         |
  * | No number                    | A number is required                   |
  * | No special character         | A special character is required        |
+ * | hasLength, 12 characters     | 12 characters meets the length rule    |
+ * | hasLength, 11 characters     | 11 characters is too short             |
+ * | hasUppercase, has one        | A capital letter should be found       |
+ * | hasUppercase, none           | No capital letter should fail          |
+ * | hasLowercase, has one        | A lowercase letter should be found     |
+ * | hasLowercase, none           | No lowercase letter should fail        |
+ * | hasNumber, has one           | A digit should be found                |
+ * | hasNumber, none              | No digit should fail                   |
+ * | hasSpecial, has one          | A symbol should be found               |
+ * | hasSpecial, none             | No symbol should fail                  |
+ * | hasSpecial, null             | Null should fail, not crash            |
  * +------------------------------+----------------------------------------+
  *
  * @author Kevin Beni
@@ -69,5 +82,60 @@ public class PasswordRulesTest {
     @Test
     public void testCheckNoSpecialCharacterNeedsSpecial() {
         assertEquals("Password needs a special character.", PasswordRules.check("Hurricane2026"));
+    }
+
+    @Test
+    public void testHasLengthTwelveCharactersIsTrue() {
+        assertTrue(PasswordRules.hasLength("abcdefghijkl"));
+    }
+
+    @Test
+    public void testHasLengthElevenCharactersIsFalse() {
+        assertFalse(PasswordRules.hasLength("abcdefghijk"));
+    }
+
+    @Test
+    public void testHasUppercaseWithCapitalIsTrue() {
+        assertTrue(PasswordRules.hasUppercase("storm Ready"));
+    }
+
+    @Test
+    public void testHasUppercaseAllLowercaseIsFalse() {
+        assertFalse(PasswordRules.hasUppercase("storm ready"));
+    }
+
+    @Test
+    public void testHasLowercaseWithLowercaseIsTrue() {
+        assertTrue(PasswordRules.hasLowercase("STORM rEADY"));
+    }
+
+    @Test
+    public void testHasLowercaseAllUppercaseIsFalse() {
+        assertFalse(PasswordRules.hasLowercase("STORM READY"));
+    }
+
+    @Test
+    public void testHasNumberWithDigitIsTrue() {
+        assertTrue(PasswordRules.hasNumber("Category 5"));
+    }
+
+    @Test
+    public void testHasNumberNoDigitsIsFalse() {
+        assertFalse(PasswordRules.hasNumber("Category Five"));
+    }
+
+    @Test
+    public void testHasSpecialWithSymbolIsTrue() {
+        assertTrue(PasswordRules.hasSpecial("Storm#5"));
+    }
+
+    @Test
+    public void testHasSpecialLettersAndNumbersOnlyIsFalse() {
+        assertFalse(PasswordRules.hasSpecial("Storm5"));
+    }
+
+    @Test
+    public void testHasSpecialNullIsFalse() {
+        assertFalse(PasswordRules.hasSpecial(null));
     }
 }
