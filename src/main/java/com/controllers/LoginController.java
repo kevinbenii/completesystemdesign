@@ -7,6 +7,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
+import javafx.scene.shape.SVGPath;
 
 /**
  * Controls the log in screen.
@@ -17,22 +18,55 @@ public class LoginController {
     @FXML
     private PasswordField passwordField;
     @FXML
+    private TextField passwordText;
+    @FXML
+    private SVGPath eyeSlash;
+    @FXML
     private Label errorLabel;
+
+    /** Keeps the shown password text and the hidden password dots in sync */
+    @FXML
+    private void initialize() {
+        passwordText.textProperty().bindBidirectional(passwordField.textProperty());
+    }
 
     /** Logs in and opens the home screen */
     @FXML
     private void handleLogin() {
-        if (Server.getInstance().login(usernameField.getText().trim(), passwordField.getText())) {
+        String username = usernameField.getText().trim();
+        String password = passwordField.getText();
+        if (username.isEmpty() || password.isEmpty()) {
+            showError("Enter your username and password.");
+            return;
+        }
+        if (Server.getInstance().login(username, password)) {
             App.show("home");
         } else {
             showError("Username or password is incorrect.");
         }
     }
 
+    /** Shows or hides the password */
+    @FXML
+    private void handleTogglePassword() {
+        boolean show = !passwordText.isVisible();
+        passwordText.setVisible(show);
+        passwordText.setManaged(show);
+        passwordField.setVisible(!show);
+        passwordField.setManaged(!show);
+        eyeSlash.setVisible(!show);
+    }
+
     /** Opens the create account screen */
     @FXML
     private void handleCreateAccount() {
         App.show("create_account");
+    }
+
+    /** Opens the volunteer sign up screen */
+    @FXML
+    private void handleBecomeVolunteer() {
+        App.show("volunteer_signup");
     }
 
     private void showError(String message) {

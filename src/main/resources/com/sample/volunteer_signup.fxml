@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.net.URL?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="screen-scroll" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.VolunteerSignupController">
+   <content>
+      <VBox spacing="12" styleClass="screen">
+         <padding>
+            <Insets bottom="32" left="24" right="24" top="16" />
+         </padding>
+         <Button fx:id="backButton" alignment="CENTER_LEFT" onAction="#handleBack" styleClass="back-link" text="←  Welcome" />
+         <Label fx:id="titleLabel" styleClass="title" text="Become a volunteer" />
+         <Label fx:id="stepLabel" styleClass="step-label" text="Step 1 of 2 · Volunteer" />
+         <HBox spacing="10">
+            <Region fx:id="bar1" HBox.hgrow="ALWAYS" styleClass="step-bar" />
+            <Region fx:id="bar2" HBox.hgrow="ALWAYS" styleClass="step-bar" />
+         </HBox>
+
+         <!-- Step 1: account -->
+         <VBox fx:id="step1" spacing="12">
+            <Label styleClass="subtitle" text="Help nearby households recover safely." wrapText="true" />
+            <Label styleClass="field-label" text="Username" />
+            <TextField fx:id="usernameField" />
+            <Label styleClass="field-label" text="Password" />
+            <PasswordField fx:id="passwordField" />
+            <Label styleClass="field-label" text="Phone number" />
+            <TextField fx:id="phoneField" promptText="(843) 555-0186" />
+            <VBox spacing="6" styleClass="notice-card">
+               <Label styleClass="notice-title" text="Community help, not emergency response" wrapText="true" />
+               <Label styleClass="subtitle" text="Never enter floodwater or an unsafe building. Call 911 for emergencies." wrapText="true" />
+            </VBox>
+         </VBox>
+
+         <!-- Step 2: skills, distance, availability -->
+         <VBox fx:id="step2" managed="false" spacing="12" visible="false">
+            <Label styleClass="section-title" text="Your skills" />
+            <FlowPane fx:id="skillBox" hgap="10" vgap="10" />
+            <Label styleClass="section-title" text="Travel distance">
+               <VBox.margin>
+                  <Insets top="8" />
+               </VBox.margin>
+            </Label>
+            <HBox fx:id="distanceBox" spacing="10" />
+            <Label styleClass="section-title" text="Availability">
+               <VBox.margin>
+                  <Insets top="8" />
+               </VBox.margin>
+            </Label>
+            <HBox fx:id="availabilityBox" spacing="10" />
+            <VBox spacing="4" styleClass="location-card">
+               <Label styleClass="banner-title" text="Today · 9:00 AM–5:00 PM" />
+               <Label styleClass="subtitle" text="You can pause new matches from Profile." wrapText="true" />
+            </VBox>
+         </VBox>
+
+         <Label fx:id="errorLabel" managed="false" styleClass="error-label" visible="false" wrapText="true" />
+         <Button fx:id="nextButton" maxWidth="Infinity" onAction="#handleNext" styleClass="navy-button" text="Continue" />
+      </VBox>
+   </content>
+   <stylesheets>
+      <URL value="@styles.css" />
+   </stylesheets>
+</ScrollPane>

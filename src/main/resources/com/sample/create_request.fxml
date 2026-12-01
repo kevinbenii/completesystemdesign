@@ -1,32 +1,50 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import java.net.URL?>
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.control.TextArea?>
 <?import javafx.scene.control.TextField?>
-<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.SVGPath?>
 
 <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="screen-scroll" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.CreateRequestController">
    <content>
       <VBox spacing="12" styleClass="screen">
          <padding>
-            <Insets bottom="32" left="24" right="24" top="24" />
+            <Insets bottom="32" left="24" right="24" top="16" />
          </padding>
-         <Button onAction="#handleBack" styleClass="link-button" text="Home" />
+         <Button alignment="CENTER_LEFT" onAction="#handleBack" styleClass="back-link" text="←  Home" />
          <Label styleClass="title" text="Create relief request" />
          <Label styleClass="field-label" text="Subject" />
-         <TextField fx:id="subjectField" promptText="For example: Drinking water for family" />
+         <TextField fx:id="subjectField" />
          <Label styleClass="field-label" text="Details" />
-         <TextArea fx:id="detailsArea" prefRowCount="4" promptText="Tell volunteers what you need and how much" wrapText="true" />
-         <Label styleClass="field-label" text="Type of help (choose one or more)" />
-         <FlowPane fx:id="skillBox" hgap="8" vgap="8" />
-         <Label styleClass="field-label" text="Medical needs (optional)" />
-         <TextField fx:id="medicalField" promptText="Allergies, medicine, mobility needs" />
+         <TextArea fx:id="detailsArea" prefRowCount="3" wrapText="true" />
+         <Label styleClass="field-label" text="Type of help" />
+         <GridPane fx:id="typeGrid" hgap="12" vgap="12" />
+         <HBox alignment="TOP_LEFT" spacing="12" styleClass="location-card">
+            <SVGPath content="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z M12 7a3 3 0 1 0 0 6 3 3 0 0 0 0-6z" fill="transparent" stroke="#0B3C5D" strokeLineCap="ROUND" strokeLineJoin="ROUND" strokeWidth="2" />
+            <VBox spacing="4" HBox.hgrow="ALWAYS">
+               <Label fx:id="addressLabel" styleClass="location-title" wrapText="true" />
+               <Label fx:id="householdLabel" styleClass="member-detail" wrapText="true" />
+            </VBox>
+         </HBox>
          <Label fx:id="errorLabel" managed="false" styleClass="error-label" visible="false" wrapText="true" />
          <Button maxWidth="Infinity" onAction="#handleSubmit" styleClass="primary-button" text="Submit request" />
+         <HBox alignment="TOP_LEFT" spacing="12" styleClass="emergency-card">
+            <SVGPath content="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" fill="transparent" stroke="#B91C1C" strokeLineCap="ROUND" strokeLineJoin="ROUND" strokeWidth="2" />
+            <VBox spacing="2" HBox.hgrow="ALWAYS">
+               <Label styleClass="emergency-title" text="Is this an emergency? Call 911." wrapText="true" />
+               <Label styleClass="emergency-text" text="Relief requests are not emergency calls." wrapText="true" />
+            </VBox>
+         </HBox>
       </VBox>
    </content>
+   <stylesheets>
+      <URL value="@styles.css" />
+   </stylesheets>
 </ScrollPane>

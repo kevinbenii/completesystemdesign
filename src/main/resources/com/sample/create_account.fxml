@@ -1,49 +1,97 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import java.net.URL?>
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.PasswordField?>
 <?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 
 <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="screen-scroll" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.CreateAccountController">
    <content>
       <VBox spacing="12" styleClass="screen">
          <padding>
-            <Insets bottom="32" left="24" right="24" top="24" />
+            <Insets bottom="32" left="24" right="24" top="16" />
          </padding>
-         <Button onAction="#handleBack" styleClass="link-button" text="Back" />
-         <Label styleClass="title" text="Create your account" />
-         <Label styleClass="subtitle" text="Volunteers and shelters use this to find you." wrapText="true" />
-         <Label styleClass="section-label" text="Account" />
-         <Label styleClass="field-label" text="Username" />
-         <TextField fx:id="usernameField" promptText="Username" />
-         <Label styleClass="field-label" text="Password" />
-         <PasswordField fx:id="passwordField" promptText="Password" />
-         <Label styleClass="field-label" text="Confirm password" />
-         <PasswordField fx:id="confirmField" promptText="Confirm password" />
-         <Label styleClass="field-label" text="Phone number" />
-         <TextField fx:id="phoneField" promptText="(803) 555-0117" />
-         <Label styleClass="section-label" text="Where are you staying?" />
-         <Label styleClass="field-label" text="Street address" />
-         <TextField fx:id="streetField" promptText="Street address" />
-         <Label styleClass="field-label" text="City" />
-         <TextField fx:id="cityField" promptText="City" />
-         <HBox spacing="12">
-            <VBox prefWidth="110" spacing="12">
-               <Label styleClass="field-label" text="State" />
-               <TextField fx:id="stateField" promptText="SC" />
-            </VBox>
-            <VBox spacing="12" HBox.hgrow="ALWAYS">
-               <Label styleClass="field-label" text="ZIP code" />
-               <TextField fx:id="zipField" promptText="29201" />
-            </VBox>
+         <Button fx:id="backButton" alignment="CENTER_LEFT" onAction="#handleBack" styleClass="back-link" text="←  Log in" />
+         <Label styleClass="title" text="Create account" />
+         <Label fx:id="stepLabel" styleClass="step-label" text="Step 1 of 3 · Account" />
+         <HBox spacing="10">
+            <Region fx:id="bar1" HBox.hgrow="ALWAYS" styleClass="step-bar" />
+            <Region fx:id="bar2" HBox.hgrow="ALWAYS" styleClass="step-bar" />
+            <Region fx:id="bar3" HBox.hgrow="ALWAYS" styleClass="step-bar" />
          </HBox>
+
+         <!-- Step 1: account -->
+         <VBox fx:id="step1" spacing="12">
+            <Label styleClass="field-label" text="Username" />
+            <TextField fx:id="usernameField" />
+            <Label styleClass="field-label" text="Password" />
+            <PasswordField fx:id="passwordField" />
+            <Label styleClass="field-label" text="Confirm password" />
+            <PasswordField fx:id="confirmField" />
+            <Label styleClass="field-label" text="Phone number" />
+            <TextField fx:id="phoneField" promptText="(843) 555-0142" />
+         </VBox>
+
+         <!-- Step 2: address -->
+         <VBox fx:id="step2" managed="false" spacing="12" visible="false">
+            <Label styleClass="subtitle" text="Where should volunteers bring help? You can update this for each request." wrapText="true" />
+            <Label styleClass="field-label" text="Street address" />
+            <TextField fx:id="streetField" promptText="214 Palmetto St" />
+            <Label styleClass="field-label" text="City" />
+            <TextField fx:id="cityField" promptText="Charleston" />
+            <HBox spacing="12">
+               <VBox prefWidth="130" spacing="12">
+                  <Label styleClass="field-label" text="State" />
+                  <ComboBox fx:id="stateBox" maxWidth="Infinity" />
+               </VBox>
+               <VBox spacing="12" HBox.hgrow="ALWAYS">
+                  <Label styleClass="field-label" text="ZIP code" />
+                  <TextField fx:id="zipField" promptText="29403" />
+               </VBox>
+            </HBox>
+         </VBox>
+
+         <!-- Step 3: household -->
+         <VBox fx:id="step3" managed="false" spacing="12" visible="false">
+            <HBox alignment="CENTER_LEFT">
+               <Label styleClass="field-label" text="Family members" />
+               <Region HBox.hgrow="ALWAYS" />
+               <Label fx:id="countLabel" styleClass="member-detail" text="0 people" />
+            </HBox>
+            <VBox fx:id="memberList" spacing="10" />
+            <TextField fx:id="memberNameField" promptText="Name" />
+            <HBox spacing="12">
+               <TextField fx:id="memberAgeField" prefWidth="100" promptText="Age" />
+               <TextField fx:id="memberMedicalField" promptText="Medical needs (optional)" HBox.hgrow="ALWAYS" />
+            </HBox>
+            <Button fx:id="addMemberButton" maxWidth="Infinity" onAction="#handleAddMember" styleClass="outline-button" text="Add person" />
+
+            <Label styleClass="field-label" text="Pets">
+               <VBox.margin>
+                  <Insets top="12" />
+               </VBox.margin>
+            </Label>
+            <VBox fx:id="petList" spacing="10" />
+            <HBox spacing="12">
+               <TextField fx:id="petNameField" promptText="Pet name" HBox.hgrow="ALWAYS" />
+               <ComboBox fx:id="petTypeBox" prefWidth="130" />
+            </HBox>
+            <Button fx:id="addPetButton" maxWidth="Infinity" onAction="#handleAddPet" styleClass="outline-button" text="Add pet" />
+         </VBox>
+
          <Label fx:id="errorLabel" managed="false" styleClass="error-label" visible="false" wrapText="true" />
-         <Button maxWidth="Infinity" onAction="#handleCreateAccount" styleClass="primary-button" text="Create account" />
+         <Button fx:id="nextButton" maxWidth="Infinity" onAction="#handleNext" styleClass="navy-button" text="Continue" />
+         <Label fx:id="noteLabel" managed="false" styleClass="footnote" text="Your address is only shared with volunteers assigned to your request." visible="false" wrapText="true" />
       </VBox>
    </content>
+   <stylesheets>
+      <URL value="@styles.css" />
+   </stylesheets>
 </ScrollPane>

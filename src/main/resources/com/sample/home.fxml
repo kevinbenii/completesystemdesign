@@ -1,19 +1,52 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import java.net.URL?>
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
-<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.SVGPath?>
 
-<VBox spacing="16" styleClass="screen" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.HomeController">
-   <padding>
-      <Insets bottom="24" left="24" right="24" top="32" />
-   </padding>
-   <Label fx:id="greetingLabel" styleClass="title" text="Hello" />
-   <Label styleClass="subtitle" text="Let's get your household support." wrapText="true" />
-   <Button maxWidth="Infinity" onAction="#handleRequestHelp" styleClass="primary-button" text="Request help" />
-   <Label styleClass="section-label" text="Your requests" />
-   <ListView fx:id="requestList" onMouseClicked="#handleOpenRequest" VBox.vgrow="ALWAYS" />
-   <Button maxWidth="Infinity" onAction="#handleLogout" styleClass="link-button" text="Log out" />
-</VBox>
+<BorderPane styleClass="screen" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.HomeController">
+   <center>
+      <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="screen-scroll">
+         <content>
+            <VBox spacing="16" styleClass="screen">
+               <padding>
+                  <Insets bottom="20" left="20" right="20" top="24" />
+               </padding>
+               <Label fx:id="greetingLabel" styleClass="title" text="Hello" />
+               <HBox alignment="CENTER_LEFT" spacing="12" styleClass="banner">
+                  <StackPane styleClass="banner-icon">
+                     <SVGPath content="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8 M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="transparent" stroke="white" strokeLineCap="ROUND" strokeLineJoin="ROUND" strokeWidth="2" />
+                  </StackPane>
+                  <VBox spacing="2">
+                     <Label styleClass="banner-title" text="Here for your household" />
+                     <Label styleClass="subtitle" text="Tell us what you need and we will find help." wrapText="true" />
+                  </VBox>
+               </HBox>
+               <VBox fx:id="stormHolder" />
+               <Button maxWidth="Infinity" onAction="#handleRequestHelp" styleClass="primary-button" text="Request help" />
+               <HBox alignment="BASELINE_LEFT">
+                  <Label styleClass="section-title" text="Your requests" />
+                  <Region HBox.hgrow="ALWAYS" />
+                  <Label fx:id="countLabel" styleClass="subtitle" text="0 requests" />
+               </HBox>
+               <VBox fx:id="requestList" spacing="12" />
+               <Label fx:id="emptyLabel" managed="false" styleClass="subtitle" text="You have no requests yet. Tap Request help to start one." visible="false" wrapText="true" />
+            </VBox>
+         </content>
+      </ScrollPane>
+   </center>
+   <bottom>
+      <HBox fx:id="nav" />
+   </bottom>
+   <stylesheets>
+      <URL value="@styles.css" />
+   </stylesheets>
+</BorderPane>
