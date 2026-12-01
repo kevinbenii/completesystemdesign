@@ -351,6 +351,63 @@ public class MapTools {
         return routePoints;
     }
 
+    // Driving directions between two known points, in one request: the total distance and time,
+    // each step with its distance, and the route line. Skips geocoding, so it is faster than
+    // getDrivingDirections when the coordinates are already saved.
+    public Directions getDirections(Coordinates start, Coordinates end)
+            throws IOException, InterruptedException {
+
+        checkForApiKey();
+
+        String requestBody =
+                "{ \"coordinates\": [[" +
+                        start.getLongitude() + "," + start.getLatitude() +
+                        "],[" +
+                        end.getLongitude() + "," + end.getLatitude() +
+                        "]], \"instructions\": true, \"language\": \"en\" }";
+
+        HttpRequest request = HttpRequest.newBuilder()
+                .uri(URI.create(ROUTE_GEOJSON_URL))
+                .header("Authorization", apiKey)
+                .header("Content-Type", "application/json")
+                .timeout(Duration.ofSeconds(15))
+                .POST(HttpRequest.BodyPublishers.ofString(requestBody))
+                .build();
+
+        HttpResponse<String> response = httpClient.send(
+                request,
+                HttpResponse.BodyHandlers.ofString()
+        );
+
+        if (response.statusCode() != 200) {
+            throw new IOException("Could not get driving directions.");
+        }
+
+        JsonNode feature = objectMapper.readTree(response.body()).path("features").path(0);
+        JsonNode summary = feature.path("properties").path("summary");
+
+        ArrayList<DirectionStep> steps = new ArrayList<>();
+        for (JsonNode segment : feature.path("properties").path("segments")) {
+            for (JsonNode step : segment.path("steps")) {
+                steps.add(new DirectionStep(
+                        step.path("instruction").asText(),
+                        step.path("distance").asDouble(),
+                        step.path("type").asInt()));
+            }
+        }
+
+        ArrayList<Coordinates> routePoints = new ArrayList<>();
+        for (JsonNode point : feature.path("geometry").path("coordinates")) {
+            routePoints.add(new Coordinates(point.get(1).asDouble(), point.get(0).asDouble()));
+        }
+
+        return new Directions(
+                summary.path("distance").asDouble(),
+                summary.path("duration").asDouble(),
+                steps,
+                routePoints);
+    }
+
     /**
      * Determine if we have a valid API key in our environment variable.
      */
