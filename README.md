@@ -21,6 +21,38 @@ Think of it as **mission control for disaster relief**. Less panic, more coordin
 ## Prototype
 [High Fidelity Prototype (PDF)](docs/prototype.pdf)
 
+## How to Run
+### What you need
+- Java 21 or newer
+- [Maven](https://maven.apache.org/download.cgi)
+- A free [openrouteservice](https://openrouteservice.org/dev/#/signup) API key for the map, shelter directions and address lookup. The rest of the app works without it.
+
+### Set the API key
+Set `MAP_API_KEY` in the terminal you run the app from.
+
+Windows (PowerShell):
+```
+$env:MAP_API_KEY = "your-key-here"
+```
+
+macOS / Linux:
+```
+export MAP_API_KEY="your-key-here"
+```
+
+In VS Code you can instead put `MAP_API_KEY=your-key-here` in a `.env` file in the project folder and use the **Run App** launch option. The `.env` file is ignored by git.
+
+### Start the app
+From the project folder:
+```
+mvn clean javafx:run
+```
+
+### Run the tests
+```
+mvn test
+```
+
 ## Project Board
 ![scrum board](docs/images/scrum.png) [Project Board](https://github.com/users/kevinbenii/projects/2)
 
