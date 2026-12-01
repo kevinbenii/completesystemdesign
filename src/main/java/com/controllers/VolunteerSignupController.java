@@ -89,6 +89,11 @@ public class VolunteerSignupController {
                 showError("Enter a username and a password.");
                 return;
             }
+            String problem = PasswordRules.check(passwordField.getText());
+            if (problem != null) {
+                showError(problem);
+                return;
+            }
             if (phoneField.getText().trim().isEmpty()) {
                 showError("Enter a phone number.");
                 return;

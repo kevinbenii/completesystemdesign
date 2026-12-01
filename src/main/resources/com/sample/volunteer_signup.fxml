@@ -33,6 +33,7 @@
             <TextField fx:id="usernameField" />
             <Label styleClass="field-label" text="Password" />
             <PasswordField fx:id="passwordField" />
+            <Label styleClass="footnote" text="At least 12 characters, with an uppercase letter, a lowercase letter, a number and a special character." wrapText="true" />
             <Label styleClass="field-label" text="Phone number" />
             <TextField fx:id="phoneField" promptText="(843) 555-0186" />
             <VBox spacing="6" styleClass="notice-card">
