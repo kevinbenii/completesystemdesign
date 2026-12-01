@@ -1,6 +1,7 @@
 package com.controllers;
 
 import java.util.ArrayList;
+import java.util.function.Predicate;
 
 import com.hurricane.model.*;
 import com.sample.App;
@@ -22,6 +23,8 @@ public final class UiHelper {
     public static final String ICON_CHEVRON = "M9 18l6-6-6-6";
     public static final String ICON_CLOCK = "M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z M12 6v6l4 2";
     public static final String ICON_CHECK = "M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z M9 12l2 2 4-4";
+    public static final String ICON_TICK = "M20 6L9 17l-5-5";
+    public static final String ICON_CIRCLE = "M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16z";
 
     private UiHelper() {
     }
@@ -103,5 +106,39 @@ public final class UiHelper {
         }
         item.setOnAction(e -> App.show(screen));
         return item;
+    }
+
+    /** Card that ticks off each password rule as the user types */
+    public static VBox passwordRequirements(PasswordField field) {
+        Label heading = new Label("Password requirements");
+        heading.getStyleClass().add("rules-heading");
+        VBox card = new VBox(8, heading);
+        card.getStyleClass().add("rules-card");
+        addRule(card, field, "At least 12 characters", PasswordRules::hasLength);
+        addRule(card, field, "An uppercase letter", PasswordRules::hasUppercase);
+        addRule(card, field, "A lowercase letter", PasswordRules::hasLowercase);
+        addRule(card, field, "A number", PasswordRules::hasNumber);
+        addRule(card, field, "A special character", PasswordRules::hasSpecial);
+        return card;
+    }
+
+    /** Adds one rule line that updates when the password changes */
+    private static void addRule(VBox card, PasswordField field, String text, Predicate<String> rule) {
+        Label line = new Label(text);
+        line.setGraphicTextGap(10);
+        line.getStyleClass().add("rule-text");
+        showRule(line, text, rule.test(field.getText()));
+        field.textProperty().addListener((obs, old, now) -> showRule(line, text, rule.test(now)));
+        card.getChildren().add(line);
+    }
+
+    /** Shows a green tick when the rule is met, an empty circle when not */
+    private static void showRule(Label line, String text, boolean met) {
+        line.setGraphic(icon(met ? ICON_TICK : ICON_CIRCLE, met ? "#86EFAC" : "#D6E4F0"));
+        line.setAccessibleText(text + (met ? ", done" : ", not done"));
+        line.getStyleClass().remove("rule-met");
+        if (met) {
+            line.getStyleClass().add("rule-met");
+        }
     }
 }

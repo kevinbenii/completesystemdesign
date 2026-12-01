@@ -780,3 +780,25 @@
     -fx-font-size: 15px;
     -fx-text-fill: #7C4A03;
 }
+
+/* Password requirements */
+.rules-card {
+    -fx-background-color: #0B3C5D;
+    -fx-background-radius: 14;
+    -fx-padding: 14 16 14 16;
+}
+
+.rules-heading {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+}
+
+.rule-text {
+    -fx-font-size: 14px;
+    -fx-text-fill: #D6E4F0;
+}
+
+.rule-met {
+    -fx-text-fill: white;
+}
