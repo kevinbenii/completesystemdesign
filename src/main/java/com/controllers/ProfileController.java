@@ -1,16 +1,11 @@
 package com.controllers;
 
-import com.hurricane.model.FamilyMember;
-import com.hurricane.model.Pet;
-import com.hurricane.model.Server;
-import com.hurricane.model.User;
-import com.hurricane.model.Victim;
+import com.hurricane.model.*;
 import com.sample.App;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
-import javafx.scene.layout.HBox;
-import javafx.scene.layout.VBox;
+import javafx.scene.layout.*;
 
 /**
  * Controls the profile screen: account details, household and log out.

@@ -4,9 +4,7 @@ import com.hurricane.model.Server;
 import com.sample.App;
 
 import javafx.fxml.FXML;
-import javafx.scene.control.Label;
-import javafx.scene.control.PasswordField;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 import javafx.scene.shape.SVGPath;
 
 /**

@@ -1,20 +1,12 @@
 package com.controllers;
 
-import com.hurricane.model.Hurricane;
-import com.hurricane.model.ReliefRequest;
-import com.hurricane.model.ReliefRequestStatus;
-import com.hurricane.model.Server;
-import com.hurricane.model.User;
+import com.hurricane.model.*;
 import com.sample.App;
 
 import javafx.fxml.FXML;
 import javafx.geometry.Pos;
 import javafx.scene.control.Label;
-import javafx.scene.layout.HBox;
-import javafx.scene.layout.Priority;
-import javafx.scene.layout.Region;
-import javafx.scene.layout.StackPane;
-import javafx.scene.layout.VBox;
+import javafx.scene.layout.*;
 
 /**
  * Controls the victim home screen: greeting, storm alert and the victim's requests.

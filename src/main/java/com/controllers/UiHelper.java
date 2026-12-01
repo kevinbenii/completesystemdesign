@@ -2,19 +2,13 @@ package com.controllers;
 
 import java.util.ArrayList;
 
-import com.hurricane.model.Hurricane;
-import com.hurricane.model.ReliefRequest;
-import com.hurricane.model.Server;
-import com.hurricane.model.Skill;
-import com.hurricane.model.User;
-import com.hurricane.model.Victim;
+import com.hurricane.model.*;
 import com.sample.App;
 
-import javafx.scene.control.Button;
-import javafx.scene.layout.HBox;
-import javafx.scene.layout.Priority;
+import javafx.scene.control.*;
+import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
-import javafx.scene.shape.SVGPath;
+import javafx.scene.shape.*;
 
 /**
  * Small pieces the screens share: icons, the bottom navigation bar,
@@ -39,8 +33,8 @@ public final class UiHelper {
         icon.setFill(null);
         icon.setStroke(Color.web(color));
         icon.setStrokeWidth(2);
-        icon.setStrokeLineCap(javafx.scene.shape.StrokeLineCap.ROUND);
-        icon.setStrokeLineJoin(javafx.scene.shape.StrokeLineJoin.ROUND);
+        icon.setStrokeLineCap(StrokeLineCap.ROUND);
+        icon.setStrokeLineJoin(StrokeLineJoin.ROUND);
         return icon;
     }
 
@@ -99,7 +93,7 @@ public final class UiHelper {
         boolean on = key.equals(active);
         String color = on ? "#0B3C5D" : "#5B6B7A";
         Button item = new Button(label, icon(iconPath, color));
-        item.setContentDisplay(javafx.scene.control.ContentDisplay.TOP);
+        item.setContentDisplay(ContentDisplay.TOP);
         item.setGraphicTextGap(4);
         item.setMaxWidth(Double.MAX_VALUE);
         HBox.setHgrow(item, Priority.ALWAYS);

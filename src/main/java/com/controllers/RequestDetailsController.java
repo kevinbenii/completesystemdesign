@@ -2,24 +2,14 @@ package com.controllers;
 
 import java.util.Optional;
 
-import com.hurricane.model.Pet;
-import com.hurricane.model.ReliefRequest;
-import com.hurricane.model.ReliefRequestStatus;
-import com.hurricane.model.Server;
-import com.hurricane.model.Volunteer;
+import com.hurricane.model.*;
 import com.sample.App;
 
 import javafx.fxml.FXML;
-import javafx.geometry.Pos;
-import javafx.scene.control.Alert;
-import javafx.scene.control.Button;
-import javafx.scene.control.ButtonType;
-import javafx.scene.control.Label;
-import javafx.scene.layout.HBox;
-import javafx.scene.layout.Priority;
-import javafx.scene.layout.Region;
-import javafx.scene.layout.StackPane;
-import javafx.scene.layout.VBox;
+import javafx.geometry.*;
+import javafx.scene.control.*;
+import javafx.scene.layout.*;
+import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
 
 /**
@@ -164,7 +154,7 @@ public class RequestDetailsController {
                 line.setMinHeight(22);
                 line.setStyle("-fx-background-color: " + (done ? "#15803D" : "#DDE5EC") + ";");
                 HBox lineBox = new HBox(line);
-                lineBox.setPadding(new javafx.geometry.Insets(0, 0, 0, 12));
+                lineBox.setPadding(new Insets(0, 0, 0, 12));
                 item.getChildren().add(lineBox);
             }
             progressBox.getChildren().add(item);
@@ -174,14 +164,14 @@ public class RequestDetailsController {
     /** Green check, navy dot or empty grey circle */
     private StackPane marker(boolean done, boolean now) {
         Circle ring = new Circle(13);
-        ring.setFill(javafx.scene.paint.Color.WHITE);
+        ring.setFill(Color.WHITE);
         ring.setStrokeWidth(2);
-        ring.setStroke(javafx.scene.paint.Color.web(done ? "#15803D" : now ? "#0B3C5D" : "#8493A1"));
+        ring.setStroke(Color.web(done ? "#15803D" : now ? "#0B3C5D" : "#8493A1"));
         StackPane marker = new StackPane(ring);
         if (done) {
             marker.getChildren().add(UiHelper.icon("M5 12l5 5 9-10", "#15803D"));
         } else if (now) {
-            marker.getChildren().add(new Circle(5, javafx.scene.paint.Color.web("#0B3C5D")));
+            marker.getChildren().add(new Circle(5, Color.web("#0B3C5D")));
         }
         marker.setMinSize(26, 26);
         marker.setMaxSize(26, 26);
