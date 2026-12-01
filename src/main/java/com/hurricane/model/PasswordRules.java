@@ -30,6 +30,11 @@ public class PasswordRules {
         return password != null && password.matches(".*[^A-Za-z0-9].*");
     }
 
+    /** True if the confirm box is filled in and matches the password */
+    public static boolean matches(String password, String confirm) {
+        return password != null && !password.isEmpty() && password.equals(confirm);
+    }
+
     /** Returns what is missing, or null if the password is fine */
     public static String check(String password) {
         if (!hasLength(password)) {
