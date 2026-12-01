@@ -171,6 +171,11 @@ public class CreateAccountController {
             showError("Enter a username and a password.");
             return false;
         }
+        String problem = PasswordRules.check(passwordField.getText());
+        if (problem != null) {
+            showError(problem);
+            return false;
+        }
         if (!passwordField.getText().equals(confirmField.getText())) {
             showError("Passwords do not match.");
             return false;
