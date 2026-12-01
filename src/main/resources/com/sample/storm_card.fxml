@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox fx:id="card" managed="false" spacing="14" styleClass="storm-card" visible="false" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.StormCardController">
+   <HBox alignment="CENTER_LEFT" spacing="14">
+      <StackPane fx:id="badge" styleClass="storm-badge">
+         <VBox alignment="CENTER" spacing="-4">
+            <Label styleClass="storm-cat" text="CAT" />
+            <Label fx:id="number" styleClass="storm-number" text="3" />
+         </VBox>
+      </StackPane>
+      <VBox HBox.hgrow="ALWAYS">
+         <Label fx:id="heading" styleClass="storm-heading" text="Storm alert" />
+         <Label fx:id="name" styleClass="storm-name" text="Hurricane" wrapText="true" />
+         <Label fx:id="wind" styleClass="subtitle" />
+      </VBox>
+   </HBox>
+   <HBox fx:id="bar" spacing="8">
+      <Region maxWidth="Infinity" styleClass="storm-seg" HBox.hgrow="ALWAYS" />
+      <Region maxWidth="Infinity" styleClass="storm-seg" HBox.hgrow="ALWAYS" />
+      <Region maxWidth="Infinity" styleClass="storm-seg" HBox.hgrow="ALWAYS" />
+      <Region maxWidth="Infinity" styleClass="storm-seg" HBox.hgrow="ALWAYS" />
+      <Region maxWidth="Infinity" styleClass="storm-seg" HBox.hgrow="ALWAYS" />
+   </HBox>
+</VBox>

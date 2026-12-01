@@ -169,6 +169,14 @@ public class Server {
 		return true;
 	}
 
+	/** Logged in volunteer pauses or resumes new matches and saves */
+	public void setVolunteerAvailable(boolean available) {
+		if (!(getCurrentUser() instanceof Volunteer))
+			return;
+		((Volunteer) getCurrentUser()).setAvailableToday(available);
+		userManager.saveUsers();
+	}
+
 	/** Logged in volunteer takes a request */
 	public boolean volunteerForRequest(ReliefRequest request) {
 		if (!(getCurrentUser() instanceof Volunteer))

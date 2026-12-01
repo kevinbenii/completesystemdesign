@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.net.URL?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane styleClass="screen" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.VolunteerHomeController">
+   <center>
+      <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="screen-scroll">
+         <content>
+            <VBox spacing="16" styleClass="screen">
+               <padding>
+                  <Insets bottom="20" left="20" right="20" top="24" />
+               </padding>
+               <fx:define>
+                  <ToggleGroup fx:id="tabs" />
+               </fx:define>
+               <Label fx:id="greetingLabel" styleClass="title" text="Hello" />
+               <Label styleClass="subtitle" text="Small actions. Meaningful relief." />
+               <fx:include fx:id="storm" source="storm_card.fxml" />
+               <HBox spacing="12">
+                  <ToggleButton fx:id="matchTab" maxWidth="Infinity" onAction="#handleTab" selected="true" styleClass="pill-toggle" text="Matches my skills" toggleGroup="$tabs" HBox.hgrow="ALWAYS" />
+                  <ToggleButton fx:id="allTab" maxWidth="Infinity" onAction="#handleTab" styleClass="pill-toggle" text="All nearby" toggleGroup="$tabs" HBox.hgrow="ALWAYS" />
+               </HBox>
+               <VBox fx:id="requestList" spacing="12" />
+               <Label fx:id="emptyLabel" managed="false" styleClass="subtitle" visible="false" wrapText="true" />
+               <Label fx:id="radiusLabel" styleClass="member-detail" />
+            </VBox>
+         </content>
+      </ScrollPane>
+   </center>
+   <bottom>
+      <fx:include fx:id="nav" source="volunteer_nav.fxml" />
+   </bottom>
+   <stylesheets>
+      <URL value="@styles.css" />
+   </stylesheets>
+</BorderPane>

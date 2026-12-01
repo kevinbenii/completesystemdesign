@@ -129,7 +129,8 @@ public class VolunteerSignupController {
         volunteer.setAvailableToday((Boolean) availability.getSelectedToggle().getUserData());
 
         if (Server.getInstance().registerUser(volunteer)) {
-            App.show("login");
+            Server.getInstance().login(volunteer.getUsername(), volunteer.getPassword());
+            App.show("volunteer_home");
         } else {
             showStep(1);
             showError("Could not create the account. Try another username.");
