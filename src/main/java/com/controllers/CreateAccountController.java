@@ -48,6 +48,8 @@ public class CreateAccountController {
     @FXML
     private PasswordField confirmField;
     @FXML
+    private VBox rulesBox;
+    @FXML
     private TextField phoneField;
     @FXML
     private TextField streetField;
@@ -94,6 +96,7 @@ public class CreateAccountController {
         stateBox.setValue("SC");
         petTypeBox.getItems().addAll("Dog", "Cat", "Other");
         petTypeBox.setValue("Dog");
+        rulesBox.getChildren().add(UiHelper.passwordRequirements(passwordField));
         showStep(1);
     }
 
@@ -171,9 +174,8 @@ public class CreateAccountController {
             showError("Enter a username and a password.");
             return false;
         }
-        String problem = PasswordRules.check(passwordField.getText());
-        if (problem != null) {
-            showError(problem);
+        if (PasswordRules.check(passwordField.getText()) != null) {
+            showError("Your password doesn't meet the requirements.");
             return false;
         }
         if (!passwordField.getText().equals(confirmField.getText())) {

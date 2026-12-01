@@ -33,7 +33,7 @@
             <TextField fx:id="usernameField" />
             <Label styleClass="field-label" text="Password" />
             <PasswordField fx:id="passwordField" />
-            <Label styleClass="footnote" text="At least 12 characters, with an uppercase letter, a lowercase letter, a number and a special character." wrapText="true" />
+            <VBox fx:id="rulesBox" />
             <Label styleClass="field-label" text="Confirm password" />
             <PasswordField fx:id="confirmField" />
             <Label styleClass="field-label" text="Phone number" />
