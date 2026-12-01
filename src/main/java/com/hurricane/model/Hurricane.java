@@ -11,6 +11,8 @@ public class Hurricane {
 	private double windSpeed;
 	private ArrayList<Location> locationHistory;
 	private ArrayList<Victim> affectedVictims;
+	//Like "Delia", or empty when the storm has no name yet
+	private String name = "";
 
 	/** Makes a hurricane */
 	public Hurricane(Location location, int category, double windSpeed) {
@@ -35,6 +37,16 @@ public class Hurricane {
 	/** Restores a saved id */
 	public void setId(UUID id) {
 		this.id = id;
+	}
+
+	// Name, like "Delia", or empty if it has none
+	public String getName() {
+		return name;
+	}
+
+	// Sets the name; null counts as no name
+	public void setName(String name) {
+		this.name = name == null ? "" : name;
 	}
 
 	/** Current location */

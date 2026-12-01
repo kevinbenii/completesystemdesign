@@ -4,6 +4,7 @@ import java.io.IOException;
 import java.nio.file.DirectoryStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 
 import org.junit.After;
@@ -45,6 +46,8 @@ import static org.junit.Assert.assertTrue;
 // | requester not in users file    | an unknown requester is null, no crash         |
 // | request keeps volunteer        | the assigned volunteer has to be found again   |
 // | unassigned request             | no volunteer stays no volunteer after a reload |
+// | request keeps created time     | the submit time has to be saved                |
+// | old request, no created time   | an older request loads with no time, no crash  |
 // +--------------------------------+------------------------------------------------+
 //
 // Author: Max Vogel
@@ -255,5 +258,20 @@ public class FileDataManagerSaveTest {
     @Test
     public void testUnassignedRequestHasNoVolunteerAfterReload() {
         assertNull(saveThenReloadRequest(testRequest()).getAssignedVolunteer());
+    }
+
+    @Test
+    public void testSavedRequestKeepsCreatedTime() {
+        ReliefRequest request = testRequest();
+        request.setCreatedAt(LocalDateTime.of(2026, 11, 1, 9, 12));
+        assertEquals(LocalDateTime.of(2026, 11, 1, 9, 12), saveThenReloadRequest(request).getCreatedAt());
+    }
+
+    // Requests saved before created times existed have no createdAt field
+    @Test
+    public void testOldRequestWithNoCreatedTimeLoadsAsUnknown() throws IOException {
+        Files.writeString(testFolder.resolve(DataConstants.REQUESTS_FILE),
+                "[{\"subject\": \"Old request\", \"body\": \"\", \"requiredSkills\": []}]");
+        assertNull(dataManager.loadRequests().get(0).getCreatedAt());
     }
 }

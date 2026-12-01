@@ -54,6 +54,7 @@ public final class DataConstants {
 	public static final String NEEDS_MEDICAL = "needsMedical";
 	public static final String ASSIGNED_VOLUNTEER = "assignedVolunteer";
 	public static final String DESTINATION_SHELTER_ID = "destinationShelterId";
+	public static final String CREATED_AT = "createdAt";
 
 	// Hurricanes
 	public static final String CATEGORY = "category";

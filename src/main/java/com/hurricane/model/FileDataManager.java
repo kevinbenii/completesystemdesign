@@ -8,6 +8,7 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
@@ -104,6 +105,10 @@ public class FileDataManager extends DataManager {
 
 			request.setDestinationShelterId((String) json.get(DESTINATION_SHELTER_ID));
 
+			// Older requests have no time, so it stays unknown instead of looking brand new
+			request.setCreatedAt(json.get(CREATED_AT) == null ? null
+					: LocalDateTime.parse((String) json.get(CREATED_AT)));
+
 			// assignedVolunteer is null in the file until someone takes the request
 			User volunteer = usersByName.get(json.get(ASSIGNED_VOLUNTEER));
 			if (volunteer instanceof Volunteer)
@@ -150,6 +155,7 @@ public class FileDataManager extends DataManager {
 				}
 			}
 
+			hurricane.setName((String) json.get(NAME));
 			restoreId(json, hurricane::setId);
 			hurricanes.add(hurricane);
 		}
@@ -322,6 +328,7 @@ public class FileDataManager extends DataManager {
 			json.put(NEEDS_MEDICAL, request.needsMedical());
 			json.put(MEDICAL_NOTE, request.getMedicalNote());
 			json.put(PETS, petsToJson(request.getPets()));
+			json.put(CREATED_AT, request.getCreatedAt() == null ? null : request.getCreatedAt().toString());
 			out.add(json);
 		}
 		writeArray(REQUESTS_FILE, out);
@@ -342,6 +349,7 @@ public class FileDataManager extends DataManager {
 
 			Map<String, Object> json = new LinkedHashMap<String, Object>();
 			json.put(ID, hurricane.getId().toString());
+			json.put(NAME, hurricane.getName());
 			json.put(LOCATION, locationToJson(hurricane.getLocation()));
 			json.put(CATEGORY, hurricane.getCategory());
 			json.put(WIND_SPEED, hurricane.getWindSpeed());

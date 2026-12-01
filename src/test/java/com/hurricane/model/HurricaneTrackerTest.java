@@ -25,6 +25,7 @@ import static org.junit.Assert.assertEquals;
 // | reload keeps category   | saving should not change the category     |
 // | reload keeps wind speed | saving should not change the wind speed   |
 // | reload keeps history    | the whole track has to be saved           |
+// | reload keeps name       | a named storm keeps its name              |
 // +-------------------------+-------------------------------------------+
 //
 // Author: Max Vogel
@@ -114,5 +115,13 @@ public class HurricaneTrackerTest {
         hurricane.updateData(farNorth, 3, 120.0);
         tracker.addHurricane(hurricane);
         assertEquals(2, saveThenReload().get(0).getLocationHistory().size());
+    }
+
+    @Test
+    public void testSavedHurricaneKeepsNameAfterReload() {
+        Hurricane hurricane = new Hurricane(columbia, 3, 115.0);
+        hurricane.setName("Delia");
+        tracker.addHurricane(hurricane);
+        assertEquals("Delia", saveThenReload().get(0).getName());
     }
 }

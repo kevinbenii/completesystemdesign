@@ -1,5 +1,6 @@
 package com.hurricane.model;
 
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.UUID;
 
@@ -19,6 +20,8 @@ public class ReliefRequest {
 	private boolean needsMedical;
 	private String medicalNote;
 	private ArrayList<Pet> pets;
+	//When it was submitted, or null for older saved requests that never recorded it
+	private LocalDateTime createdAt;
 
 	/** Makes an open request */
 	public ReliefRequest(Location location, String subject, String body, ArrayList<Skill> requiredSkills, Victim requester) {
@@ -32,6 +35,7 @@ public class ReliefRequest {
 		this.peopleCount = 1;
 		this.medicalNote = "";
 		this.pets = new ArrayList<Pet>();
+		this.createdAt = LocalDateTime.now();
 	}
 
 	/** Id */
@@ -139,6 +143,16 @@ public class ReliefRequest {
 	public void setMedical(boolean needsMedical, String medicalNote) {
 		this.needsMedical = needsMedical;
 		this.medicalNote = medicalNote;
+	}
+
+	// When it was submitted, or null if unknown
+	public LocalDateTime getCreatedAt() {
+		return createdAt;
+	}
+
+	// Restores a saved submit time
+	public void setCreatedAt(LocalDateTime createdAt) {
+		this.createdAt = createdAt;
 	}
 
 	/** Pets in the group */

@@ -34,7 +34,9 @@ public class StormCardController {
         badge.getStyleClass().add("cat-" + category);
         number.setText(String.valueOf(category));
         heading.setText("Storm alert · " + WORDS[category - 1]);
-        name.setText("Hurricane near " + storm.getLocation().getCity());
+        // "Hurricane Delia" once the storm is named, "Hurricane near Charleston" before that
+        name.setText(storm.getName().isBlank() ? "Hurricane near " + storm.getLocation().getCity()
+                : "Hurricane " + storm.getName());
         wind.setText(Math.round(storm.getWindSpeed()) + " mph winds");
         // Color the first "category" segments; the rest stay grey
         for (int i = 0; i < category; i++) {

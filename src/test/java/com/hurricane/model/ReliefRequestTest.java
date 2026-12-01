@@ -2,6 +2,7 @@ package com.hurricane.model;
 
 import java.io.ByteArrayOutputStream;
 import java.io.PrintStream;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 
 import org.junit.Before;
@@ -21,6 +22,7 @@ import static org.junit.Assert.assertTrue;
 // | new request medical      | no medical need by default      |
 // | new request medical note | the note starts empty, not null |
 // | new request pets         | a new request has no pets       |
+// | new request created time | it records when it was made     |
 // | near, inside radius      | a nearby location is near       |
 // | near, outside radius     | a far location is not near      |
 // | skill that was asked for | the required skill matches      |
@@ -85,6 +87,14 @@ public class ReliefRequestTest {
     @Test
     public void testNewRequestHasNoPets() {
         assertEquals(0, request.getPets().size());
+    }
+
+    @Test
+    public void testNewRequestRecordsWhenItWasMade() {
+        LocalDateTime before = LocalDateTime.now();
+        ReliefRequest made = new ReliefRequest(location, "Need water", "No water", new ArrayList<Skill>(), null);
+        LocalDateTime after = LocalDateTime.now();
+        assertTrue(!made.getCreatedAt().isBefore(before) && !made.getCreatedAt().isAfter(after));
     }
 
     @Test
