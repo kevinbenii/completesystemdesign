@@ -11,15 +11,15 @@ import static org.junit.Assert.assertNull;
  * +------------------------------+----------------------------------------+
  * | Test                         | Reasoning                              |
  * +------------------------------+----------------------------------------+
- * | Valid password               |                                        |
- * | Exactly 12 characters        |                                        |
- * | 11 characters                |                                        |
- * | Empty password               |                                        |
- * | Null password                |                                        |
- * | No uppercase letter          |                                        |
- * | No lowercase letter          |                                        |
- * | No number                    |                                        |
- * | No special character         |                                        |
+ * | Valid password               | A password with every rule should pass |
+ * | Exactly 12 characters        | 12 is the minimum, so it should pass   |
+ * | 11 characters                | One under the minimum should fail      |
+ * | Empty password               | An empty password should fail          |
+ * | Null password                | Null should fail, not crash            |
+ * | No uppercase letter          | An uppercase letter is required        |
+ * | No lowercase letter          | A lowercase letter is required         |
+ * | No number                    | A number is required                   |
+ * | No special character         | A special character is required        |
  * +------------------------------+----------------------------------------+
  *
  * @author Kevin Beni
