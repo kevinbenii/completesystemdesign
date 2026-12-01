@@ -730,3 +730,53 @@
 .switch-toggle:selected {
     -fx-background-color: #15803D;
 }
+
+/* Nearby shelters and directions (Max) */
+.shelter-best {
+    -fx-text-fill: #15803D;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+}
+
+.shelter-chip {
+    -fx-background-radius: 999;
+    -fx-padding: 6 12 6 12;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+.shelter-chip-good {
+    -fx-background-color: #E8F5EC;
+    -fx-text-fill: #15803D;
+}
+
+.shelter-chip-bad {
+    -fx-background-color: #FDE8E8;
+    -fx-text-fill: #B91C1C;
+}
+
+.shelter-chip-info {
+    -fx-background-color: #E3ECF3;
+    -fx-text-fill: #0B3C5D;
+}
+
+.shelter-chip-warn {
+    -fx-background-color: #FDEFD9;
+    -fx-text-fill: #7C4A03;
+}
+
+.direction-text {
+    -fx-font-size: 16px;
+    -fx-text-fill: #14202B;
+}
+
+.flood-title {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #7C4A03;
+}
+
+.flood-text {
+    -fx-font-size: 15px;
+    -fx-text-fill: #7C4A03;
+}

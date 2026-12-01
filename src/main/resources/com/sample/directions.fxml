@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.net.URL?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.SVGPath?>
+<?import javafx.scene.web.WebView?>
+
+<BorderPane styleClass="screen" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.DirectionsController">
+   <center>
+      <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="screen-scroll">
+         <content>
+            <VBox spacing="14" styleClass="screen">
+               <padding>
+                  <Insets bottom="24" left="24" right="24" top="16" />
+               </padding>
+               <Button alignment="CENTER_LEFT" onAction="#handleBack" styleClass="back-link" text="←  Shelters" />
+               <Label fx:id="summaryLabel" styleClass="title" text="Getting directions…" wrapText="true" />
+               <Label fx:id="toLabel" styleClass="subtitle" wrapText="true" />
+               <WebView fx:id="webView" minHeight="300" prefHeight="300" />
+               <VBox fx:id="stepsBox" managed="false" spacing="16" styleClass="card" visible="false" />
+               <HBox fx:id="floodCard" alignment="TOP_LEFT" managed="false" spacing="12" styleClass="notice-card" visible="false">
+                  <SVGPath content="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z M12 9v4 M12 17h.01" fill="transparent" stroke="#9A3412" strokeLineCap="ROUND" strokeLineJoin="ROUND" strokeWidth="2" />
+                  <VBox spacing="2" HBox.hgrow="ALWAYS">
+                     <Label styleClass="flood-title" text="Watch for flooded roads" wrapText="true" />
+                     <Label styleClass="flood-text" text="Never drive through floodwater. Turn around if the road ahead is covered." wrapText="true" />
+                  </VBox>
+               </HBox>
+            </VBox>
+         </content>
+      </ScrollPane>
+   </center>
+   <bottom>
+      <HBox fx:id="nav" />
+   </bottom>
+   <stylesheets>
+      <URL value="@styles.css" />
+   </stylesheets>
+</BorderPane>
