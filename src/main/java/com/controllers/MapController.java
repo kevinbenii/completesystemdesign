@@ -1,5 +1,7 @@
 package com.controllers;
 
+import java.util.ArrayList;
+
 import com.hurricane.model.ReliefRequest;
 import com.hurricane.model.Server;
 import com.hurricane.model.Shelter;
@@ -10,9 +12,12 @@ import com.sample.App;
 
 import javafx.animation.PauseTransition;
 import javafx.application.Platform;
+import javafx.beans.value.ChangeListener;
+import javafx.beans.value.ObservableValue;
 import javafx.concurrent.Worker;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
+import javafx.scene.shape.Rectangle;
 import javafx.scene.web.WebView;
 import javafx.util.Duration;
 
@@ -25,17 +30,61 @@ public class MapController {
 
     private DrivingRoute route;
 
+    // Loads the map page into a WebView, then runs the script that draws on it.
+    // The shelters and directions screens use this too.
+    public static void showMap(WebView webView, String script) {
+        ChangeListener<Worker.State> onLoaded = new ChangeListener<>() {
+            @Override
+            public void changed(ObservableValue<? extends Worker.State> observable, Worker.State oldState,
+                    Worker.State newState) {
+                if (newState == Worker.State.SUCCEEDED) {
+                    observable.removeListener(this);
+                    // Wait a moment for the page to size itself before drawing
+                    PauseTransition pause = new PauseTransition(Duration.millis(250));
+                    pause.setOnFinished(event -> webView.getEngine().executeScript(script));
+                    pause.play();
+                }
+            }
+        };
+        webView.getEngine().getLoadWorker().stateProperty().addListener(onLoaded);
+        webView.getEngine().load(App.class.getResource("/com/sample/map.html").toExternalForm());
+    }
+
+    // One place for window.showPlaces, like {latitude: 32.8, longitude: -79.9, kind: 'best', ...}
+    public static String place(double latitude, double longitude, String kind, String label,
+            boolean alwaysShowLabel) {
+        return "{latitude: " + latitude + ", longitude: " + longitude + ", kind: '" + kind + "', label: "
+                + javaScriptString(label) + ", alwaysShowLabel: " + alwaysShowLabel + "}";
+    }
+
+    // The script that draws a route line in a color
+    public static String routeScript(ArrayList<Coordinates> routePoints, String color) {
+        StringBuilder points = new StringBuilder();
+        for (Coordinates point : routePoints) {
+            if (points.length() > 0)
+                points.append(",");
+            points.append("[").append(point.getLatitude()).append(",").append(point.getLongitude()).append("]");
+        }
+        return "window.showRoute([" + points + "], '" + color + "');";
+    }
+
+    // Gives a map rounded corners like the cards
+    public static void roundCorners(WebView webView) {
+        Rectangle clip = new Rectangle();
+        clip.setArcWidth(28);
+        clip.setArcHeight(28);
+        clip.widthProperty().bind(webView.widthProperty());
+        clip.heightProperty().bind(webView.heightProperty());
+        webView.setClip(clip);
+    }
+
+    // Quotes text so it can go inside a script safely
+    public static String javaScriptString(String text) {
+        return "'" + text.replace("\\", "\\\\").replace("'", "\\'") + "'";
+    }
+
     @FXML
     private void initialize() {
-        // Once the map page has loaded, wait a moment for it to size itself, then draw the route
-        webView.getEngine().getLoadWorker().stateProperty().addListener((observable, oldState, newState) -> {
-            if (newState == Worker.State.SUCCEEDED) {
-                PauseTransition pause = new PauseTransition(Duration.millis(250));
-                pause.setOnFinished(event -> drawRoute());
-                pause.play();
-            }
-        });
-
         // The map service is slow, so look up the route in the background
         ReliefRequest request = App.getSelectedRequest();
         Thread thread = new Thread(() -> loadRoute(request));
@@ -54,7 +103,7 @@ public class MapController {
                     shelter.getLocation().toAddress());
             Platform.runLater(() -> {
                 closestShelterLabel.setText("Closest shelter: " + shelter.getName());
-                webView.getEngine().load(App.class.getResource("/com/sample/map.html").toExternalForm());
+                showMap(webView, drawRouteScript());
             });
         } catch (Exception e) {
             e.printStackTrace();
@@ -75,23 +124,16 @@ public class MapController {
         return closest;
     }
 
-    // Calls the map page's JavaScript to add the two pins and the route line
-    private void drawRoute() {
+    // The map page's JavaScript to add the two pins and the route line
+    private String drawRouteScript() {
         String start = route.getStartingLocation().getCoordinates().getLatitude() + ", longitude: "
                 + route.getStartingLocation().getCoordinates().getLongitude();
         String end = route.getEndingLocation().getCoordinates().getLatitude() + ", longitude: "
                 + route.getEndingLocation().getCoordinates().getLongitude();
-        webView.getEngine().executeScript("window.showLocations(["
+        return "window.showLocations(["
                 + "{latitude: " + start + ", address: 'Request'},"
-                + "{latitude: " + end + ", address: 'Shelter'}]);");
-
-        StringBuilder points = new StringBuilder();
-        for (Coordinates point : route.getRoutePoints()) {
-            if (points.length() > 0)
-                points.append(",");
-            points.append("[").append(point.getLatitude()).append(",").append(point.getLongitude()).append("]");
-        }
-        webView.getEngine().executeScript("window.showRoute([" + points + "]);");
+                + "{latitude: " + end + ", address: 'Shelter'}]);"
+                + routeScript(route.getRoutePoints(), "blue");
     }
 
     // Goes back to the request the map was opened from
