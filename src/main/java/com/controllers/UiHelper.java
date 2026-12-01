@@ -109,7 +109,7 @@ public final class UiHelper {
     }
 
     /** Card that ticks off each password rule as the user types */
-    public static VBox passwordRequirements(PasswordField field) {
+    public static VBox passwordRequirements(PasswordField field, PasswordField confirm) {
         Label heading = new Label("Password requirements");
         heading.getStyleClass().add("rules-heading");
         VBox card = new VBox(8, heading);
@@ -119,17 +119,35 @@ public final class UiHelper {
         addRule(card, field, "A lowercase letter", PasswordRules::hasLowercase);
         addRule(card, field, "A number", PasswordRules::hasNumber);
         addRule(card, field, "A special character", PasswordRules::hasSpecial);
+        addMatchRule(card, field, confirm);
         return card;
     }
 
     /** Adds one rule line that updates when the password changes */
     private static void addRule(VBox card, PasswordField field, String text, Predicate<String> rule) {
-        Label line = new Label(text);
-        line.setGraphicTextGap(10);
-        line.getStyleClass().add("rule-text");
+        Label line = ruleLine(text);
         showRule(line, text, rule.test(field.getText()));
         field.textProperty().addListener((obs, old, now) -> showRule(line, text, rule.test(now)));
         card.getChildren().add(line);
+    }
+
+    /** Adds the line that checks both password boxes match */
+    private static void addMatchRule(VBox card, PasswordField field, PasswordField confirm) {
+        String text = "Both passwords match";
+        Label line = ruleLine(text);
+        Runnable update = () -> showRule(line, text, PasswordRules.matches(field.getText(), confirm.getText()));
+        update.run();
+        field.textProperty().addListener((obs, old, now) -> update.run());
+        confirm.textProperty().addListener((obs, old, now) -> update.run());
+        card.getChildren().add(line);
+    }
+
+    /** Makes an empty rule line */
+    private static Label ruleLine(String text) {
+        Label line = new Label(text);
+        line.setGraphicTextGap(10);
+        line.getStyleClass().add("rule-text");
+        return line;
     }
 
     /** Shows a green tick when the rule is met, an empty circle when not */
