@@ -43,6 +43,7 @@
                <Insets top="12" />
             </VBox.margin>
          </HBox>
+         <Button fx:id="messageButton" managed="false" maxWidth="Infinity" onAction="#handleMessage" styleClass="navy-button" text="Message volunteer" visible="false" />
          <Button maxWidth="Infinity" onAction="#handleViewMap" styleClass="outline-button" text="View map" />
          <Button fx:id="cancelButton" maxWidth="Infinity" onAction="#handleCancel" styleClass="cancel-button" text="Cancel request" />
       </VBox>

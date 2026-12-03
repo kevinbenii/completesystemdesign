@@ -4,6 +4,7 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 
 import com.location.Address;
@@ -191,6 +192,32 @@ public class Server {
 	private boolean isMyRequest(ReliefRequest request) {
 		return request != null && getCurrentUser() instanceof Volunteer && request.getAssignedVolunteer() != null
 				&& request.getAssignedVolunteer().getUsername().equals(getCurrentUser().getUsername());
+	}
+
+	//Longest message a user can send
+	public static final int MAX_MESSAGE_LENGTH = 500;
+
+	// True if the logged in user can message about this request: the household that asked,
+	// or the volunteer helping them, once a volunteer is assigned
+	public boolean canMessage(ReliefRequest request) {
+		User user = getCurrentUser();
+		if (user == null || request == null || request.getAssignedVolunteer() == null)
+			return false;
+		String name = user.getUsername();
+		return name.equals(request.getAssignedVolunteer().getUsername())
+				|| (request.getRequester() != null && name.equals(request.getRequester().getUsername()));
+	}
+
+	// Logged in user sends a message about a request and saves; false if not allowed or blank
+	public boolean sendMessage(ReliefRequest request, String text) {
+		if (!canMessage(request) || text == null || text.isBlank())
+			return false;
+		String trimmed = text.trim();
+		if (trimmed.length() > MAX_MESSAGE_LENGTH)
+			return false;
+		request.addMessage(new Message(getCurrentUser().getUsername(), trimmed, LocalDateTime.now()));
+		requestManager.saveRequests();
+		return true;
 	}
 
 	/** Logged in volunteer pauses or resumes new matches and saves */

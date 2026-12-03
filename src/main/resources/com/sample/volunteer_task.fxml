@@ -36,6 +36,7 @@
                </VBox>
                <Label fx:id="errorLabel" managed="false" styleClass="error-label" visible="false" wrapText="true" />
                <Button fx:id="actionButton" maxWidth="Infinity" onAction="#handleAction" styleClass="navy-button" />
+               <Button fx:id="messageButton" maxWidth="Infinity" onAction="#handleMessage" styleClass="outline-button" />
                <Button fx:id="callButton" maxWidth="Infinity" onAction="#handleCall" styleClass="outline-button" />
             </VBox>
          </content>

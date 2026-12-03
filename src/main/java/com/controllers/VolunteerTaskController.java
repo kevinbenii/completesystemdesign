@@ -40,6 +40,8 @@ public class VolunteerTaskController {
     private Button actionButton;
     @FXML
     private Button callButton;
+    @FXML
+    private Button messageButton;
 
     private ReliefRequest request;
 
@@ -63,6 +65,10 @@ public class VolunteerTaskController {
                 + (request.needsMedical() ? "\nMedical note: " + request.getMedicalNote() : ""));
         infoCard.getStyleClass().add(status == ReliefRequestStatus.ASSIGNED ? "info-card-orange" : "info-card-navy");
         callButton.setText("Call " + who);
+        messageButton.setText("Message " + who);
+        boolean canMessage = Server.getInstance().canMessage(request);
+        messageButton.setVisible(canMessage);
+        messageButton.setManaged(canMessage);
 
         // Progress: 0 = assigned, 1 = in progress, 2 = complete
         int step = status == ReliefRequestStatus.ASSIGNED ? 0 : status == ReliefRequestStatus.IN_PROGRESS ? 1 : 2;
@@ -89,6 +95,12 @@ public class VolunteerTaskController {
             errorLabel.setVisible(true);
             errorLabel.setManaged(true);
         }
+    }
+
+    // Opens the conversation with the household
+    @FXML
+    private void handleMessage() {
+        MessagesController.open("volunteer_task");
     }
 
     /** Shows the household's phone number */

@@ -17,7 +17,9 @@
     "skills": [
       "FOOD",
       "TRANSPORTATION"
-    ]
+    ],
+    "travelMiles": 10,
+    "availableToday": true
   },
   {
     "id": "0d34451b-db3f-426c-8678-7beb08a7c346",
@@ -257,7 +259,9 @@
     "role": "VOLUNTEER",
     "skills": [
       "TRANSPORTATION"
-    ]
+    ],
+    "travelMiles": 10,
+    "availableToday": true
   },
   {
     "id": "6e567e53-9ec9-40c6-9c5f-9dea4d38ab8d",
@@ -390,8 +394,52 @@
     },
     "banned": false,
     "role": "VICTIM",
-    "activeRequests": [],
+    "activeRequests": [
+      "need help"
+    ],
     "familyMembers": [],
     "pets": []
+  },
+  {
+    "id": "df25b421-5ab9-4657-b149-c474795bac4c",
+    "username": "hey",
+    "password": "Passwordpassword11!",
+    "phoneNumber": "7077077077",
+    "location": {
+      "address": "1600 park circle",
+      "city": "columbia",
+      "state": "SC",
+      "zipCode": "29707",
+      "latitude": 33.994918,
+      "longitude": -81.022671
+    },
+    "banned": false,
+    "role": "VICTIM",
+    "activeRequests": [
+      "need water"
+    ],
+    "familyMembers": [],
+    "pets": []
+  },
+  {
+    "id": "8af4532f-2438-45bd-830c-74d5b821617a",
+    "username": "bob",
+    "password": "Passwordpassword1@",
+    "phoneNumber": "80808080888",
+    "location": {
+      "address": "Columbia",
+      "city": "Columbia",
+      "state": "SC",
+      "zipCode": "29201",
+      "latitude": 34.0007,
+      "longitude": -81.0348
+    },
+    "banned": false,
+    "role": "VOLUNTEER",
+    "skills": [
+      "WATER"
+    ],
+    "travelMiles": 10,
+    "availableToday": true
   }
 ]

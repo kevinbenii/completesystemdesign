@@ -867,3 +867,33 @@
     -fx-stroke-line-cap: round;
     -fx-stroke-line-join: round;
 }
+
+/* Messages (Max) */
+.message-mine {
+    -fx-background-color: #0B3C5D;
+    -fx-background-radius: 16 16 4 16;
+    -fx-text-fill: white;
+    -fx-font-size: 16px;
+    -fx-padding: 10 14 10 14;
+}
+
+.message-theirs {
+    -fx-background-color: white;
+    -fx-border-color: #DDE5EC;
+    -fx-border-radius: 16 16 16 4;
+    -fx-background-radius: 16 16 16 4;
+    -fx-text-fill: #14202B;
+    -fx-font-size: 16px;
+    -fx-padding: 10 14 10 14;
+}
+
+.message-time {
+    -fx-font-size: 12px;
+    -fx-text-fill: #5B6B7A;
+}
+
+.message-composer {
+    -fx-background-color: white;
+    -fx-border-color: #DDE5EC transparent transparent transparent;
+    -fx-padding: 12 24 16 24;
+}

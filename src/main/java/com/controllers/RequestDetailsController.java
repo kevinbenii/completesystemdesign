@@ -39,6 +39,8 @@ public class RequestDetailsController {
     private HBox volunteerCard;
     @FXML
     private Button cancelButton;
+    @FXML
+    private Button messageButton;
 
     private ReliefRequest request;
 
@@ -63,6 +65,11 @@ public class RequestDetailsController {
         showProgress();
         showVolunteer();
 
+        // Messaging opens up once a volunteer is assigned
+        boolean canMessage = Server.getInstance().canMessage(request);
+        messageButton.setVisible(canMessage);
+        messageButton.setManaged(canMessage);
+
         // A finished request cannot be cancelled
         boolean done = stepIndex() == 3;
         cancelButton.setVisible(!done);
@@ -83,6 +90,12 @@ public class RequestDetailsController {
             App.setSelectedRequest(null);
             App.show("home");
         }
+    }
+
+    // Opens the conversation with the volunteer
+    @FXML
+    private void handleMessage() {
+        MessagesController.open("request_details");
     }
 
     /** Opens the map for this request */

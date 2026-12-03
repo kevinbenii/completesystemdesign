@@ -109,6 +109,13 @@ public class FileDataManager extends DataManager {
 			request.setCreatedAt(json.get(CREATED_AT) == null ? null
 					: LocalDateTime.parse((String) json.get(CREATED_AT)));
 
+			// Older requests have no messages, which reads as an empty conversation
+			for (Object saved : getArray(json, MESSAGES)) {
+				JSONObject message = (JSONObject) saved;
+				request.addMessage(new Message((String) message.get(SENDER), (String) message.get(TEXT),
+						LocalDateTime.parse((String) message.get(SENT_AT))));
+			}
+
 			// assignedVolunteer is null in the file until someone takes the request
 			User volunteer = usersByName.get(json.get(ASSIGNED_VOLUNTEER));
 			if (volunteer instanceof Volunteer)
@@ -329,6 +336,15 @@ public class FileDataManager extends DataManager {
 			json.put(MEDICAL_NOTE, request.getMedicalNote());
 			json.put(PETS, petsToJson(request.getPets()));
 			json.put(CREATED_AT, request.getCreatedAt() == null ? null : request.getCreatedAt().toString());
+			List<Object> messages = new ArrayList<Object>();
+			for (Message message : request.getMessages()) {
+				Map<String, Object> messageJson = new LinkedHashMap<String, Object>();
+				messageJson.put(SENDER, message.getSender());
+				messageJson.put(TEXT, message.getText());
+				messageJson.put(SENT_AT, message.getSentAt().toString());
+				messages.add(messageJson);
+			}
+			json.put(MESSAGES, messages);
 			out.add(json);
 		}
 		writeArray(REQUESTS_FILE, out);

@@ -55,6 +55,10 @@ public final class DataConstants {
 	public static final String ASSIGNED_VOLUNTEER = "assignedVolunteer";
 	public static final String DESTINATION_SHELTER_ID = "destinationShelterId";
 	public static final String CREATED_AT = "createdAt";
+	public static final String MESSAGES = "messages";
+	public static final String SENDER = "sender";
+	public static final String TEXT = "text";
+	public static final String SENT_AT = "sentAt";
 
 	// Hurricanes
 	public static final String CATEGORY = "category";

@@ -22,7 +22,9 @@
     "peopleCount": 1,
     "needsMedical": false,
     "medicalNote": "",
-    "pets": []
+    "pets": [],
+    "createdAt": null,
+    "messages": []
   },
   {
     "id": "06138b54-2e2f-47ae-9d6b-91be378b9c94",
@@ -46,7 +48,9 @@
     "peopleCount": 1,
     "needsMedical": false,
     "medicalNote": "",
-    "pets": []
+    "pets": [],
+    "createdAt": null,
+    "messages": []
   },
   {
     "id": "4cf11bf9-af9a-4ead-a229-d2c2ca7be8dc",
@@ -70,7 +74,9 @@
     "peopleCount": 1,
     "needsMedical": true,
     "medicalNote": "A neighbor is out of oxygen tank refills and needs medical help.",
-    "pets": []
+    "pets": [],
+    "createdAt": null,
+    "messages": []
   },
   {
     "id": "dcb7d098-a6e8-464a-a3c2-acc20dcb7bf2",
@@ -94,7 +100,9 @@
     "peopleCount": 2,
     "needsMedical": false,
     "medicalNote": "",
-    "pets": []
+    "pets": [],
+    "createdAt": null,
+    "messages": []
   },
   {
     "id": "4963e2b6-dfdf-491b-8924-1cf5db132619",
@@ -118,7 +126,9 @@
     "peopleCount": 4,
     "needsMedical": false,
     "medicalNote": "",
-    "pets": []
+    "pets": [],
+    "createdAt": null,
+    "messages": []
   },
   {
     "id": "b9246259-3f13-4522-97b4-cfea516a7203",
@@ -142,7 +152,9 @@
     "peopleCount": 3,
     "needsMedical": false,
     "medicalNote": "",
-    "pets": []
+    "pets": [],
+    "createdAt": null,
+    "messages": []
   },
   {
     "id": "dd7cca6d-30ee-4c9a-8385-d6eecb13bbb8",
@@ -167,7 +179,9 @@
     "peopleCount": 2,
     "needsMedical": false,
     "medicalNote": "",
-    "pets": []
+    "pets": [],
+    "createdAt": null,
+    "messages": []
   },
   {
     "id": "f3a69d21-aa02-4e59-b190-44f14f06ee21",
@@ -197,7 +211,9 @@
         "name": "Buddy",
         "type": "dog"
       }
-    ]
+    ],
+    "createdAt": null,
+    "messages": []
   },
   {
     "id": "4b6eaf07-9827-440c-beec-48bfd9db90c1",
@@ -221,7 +237,9 @@
     "peopleCount": 1,
     "needsMedical": true,
     "medicalNote": "hello",
-    "pets": []
+    "pets": [],
+    "createdAt": null,
+    "messages": []
   },
   {
     "id": "b8355860-c04a-4096-b165-bf64276c1eed",
@@ -245,6 +263,45 @@
     "peopleCount": 1,
     "needsMedical": false,
     "medicalNote": "",
-    "pets": []
+    "pets": [],
+    "createdAt": null,
+    "messages": []
+  },
+  {
+    "id": "3750afef-b959-4f46-ba91-de11f5927d92",
+    "location": {
+      "address": "1600 park circle",
+      "city": "columbia",
+      "state": "SC",
+      "zipCode": "29707",
+      "latitude": 33.994918,
+      "longitude": -81.022671
+    },
+    "status": "IN_PROGRESS",
+    "subject": "need water",
+    "body": "water",
+    "requiredSkills": [
+      "WATER"
+    ],
+    "requester": "hey",
+    "assignedVolunteer": "bob",
+    "destinationShelterId": null,
+    "peopleCount": 1,
+    "needsMedical": false,
+    "medicalNote": "",
+    "pets": [],
+    "createdAt": "2026-12-03T09:16:51.997683616",
+    "messages": [
+      {
+        "sender": "bob",
+        "text": "how are you",
+        "sentAt": "2026-12-03T09:19:01.816110768"
+      },
+      {
+        "sender": "hey",
+        "text": "Are you okay",
+        "sentAt": "2026-12-03T09:21:14.043345791"
+      }
+    ]
   }
 ]

@@ -22,6 +22,8 @@ public class ReliefRequest {
 	private ArrayList<Pet> pets;
 	//When it was submitted, or null for older saved requests that never recorded it
 	private LocalDateTime createdAt;
+	//Messages between the household and its volunteer, oldest first
+	private ArrayList<Message> messages = new ArrayList<Message>();
 
 	/** Makes an open request */
 	public ReliefRequest(Location location, String subject, String body, ArrayList<Skill> requiredSkills, Victim requester) {
@@ -153,6 +155,16 @@ public class ReliefRequest {
 	// Restores a saved submit time
 	public void setCreatedAt(LocalDateTime createdAt) {
 		this.createdAt = createdAt;
+	}
+
+	// Messages between the household and its volunteer, oldest first
+	public ArrayList<Message> getMessages() {
+		return messages;
+	}
+
+	// Adds a message to the end of the conversation
+	public void addMessage(Message message) {
+		messages.add(message);
 	}
 
 	/** Pets in the group */
