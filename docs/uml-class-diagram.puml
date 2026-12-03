@@ -1,0 +1,753 @@
+@startuml
+' Made from the compiled classes; regenerate or edit by hand when the code changes
+!pragma layout smetana
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam linetype ortho
+skinparam defaultFontName Segoe UI
+skinparam classFontStyle bold
+skinparam class {
+  BackgroundColor #FFFFFF
+  BorderColor #3B4A5A
+  HeaderBackgroundColor #E8EEF5
+  ArrowColor #3B4A5A
+}
+hide empty members
+hide circle
+set separator none
+title Hurricane Relief System â€” Backend UML Class Diagram (com.hurricane.model + com.location)
+
+package com.hurricane.model #F4F7FB {
+  class Admin {
+    -adminId: String
+    --
+    +Admin(String, String, String, Location)
+    +getAdminId(): String
+    +setAdminId(String): void
+    +deleteRequest(ReliefRequest): void
+    +markAsResolved(ReliefRequest): void
+    +banUser(User): boolean
+    +canCompleteRequests(): boolean
+  }
+  class Client {
+    -server: Server
+    -currentUser: User
+    --
+    +Client()
+    +attemptLogin(String, String): boolean
+    +logout(): void
+    +getCurrentUser(): User
+    +submitRequest(ReliefRequest): void
+    +filterRequestsBySkill(Skill): ArrayList<ReliefRequest>
+    +filterRequestsByLocation(Location, double): ArrayList<ReliefRequest>
+  }
+  class DataConstants {
+    {static} +USERS_FILE: String
+    {static} +REQUESTS_FILE: String
+    {static} +HURRICANES_FILE: String
+    {static} +SHELTERS_FILE: String
+    {static} +ID: String
+    {static} +LOCATION: String
+    {static} +ADDRESS: String
+    {static} +CITY: String
+    {static} +STATE: String
+    {static} +ZIP_CODE: String
+    {static} +LATITUDE: String
+    {static} +LONGITUDE: String
+    {static} +USERNAME: String
+    {static} +PASSWORD: String
+    {static} +PHONE_NUMBER: String
+    {static} +ROLE: String
+    {static} +ADMIN_ID: String
+    {static} +SKILLS: String
+    {static} +TRAVEL_MILES: String
+    {static} +AVAILABLE_TODAY: String
+    {static} +ACTIVE_REQUESTS: String
+    {static} +BANNED: String
+    {static} +FAMILY_MEMBERS: String
+    {static} +AGE: String
+    {static} +MEDICAL_NOTE: String
+    {static} +PETS: String
+    {static} +TYPE: String
+    {static} +ROLE_ADMIN: String
+    {static} +ROLE_VOLUNTEER: String
+    {static} +ROLE_VICTIM: String
+    {static} +ROLE_SHELTER_STAFF: String
+    {static} +STATUS: String
+    {static} +SUBJECT: String
+    {static} +BODY: String
+    {static} +REQUIRED_SKILLS: String
+    {static} +REQUESTER: String
+    {static} +PEOPLE_COUNT: String
+    {static} +NEEDS_MEDICAL: String
+    {static} +ASSIGNED_VOLUNTEER: String
+    {static} +DESTINATION_SHELTER_ID: String
+    {static} +CREATED_AT: String
+    {static} +MESSAGES: String
+    {static} +SENDER: String
+    {static} +TEXT: String
+    {static} +SENT_AT: String
+    {static} +READ: String
+    {static} +CATEGORY: String
+    {static} +WIND_SPEED: String
+    {static} +LOCATION_HISTORY: String
+    {static} +AFFECTED_VICTIMS: String
+    {static} +SHELTER_ID: String
+    {static} +NAME: String
+    {static} +CAPACITY: String
+    {static} +CURRENT_OCCUPANCY: String
+    {static} +OCCUPANTS: String
+    {static} +AVAILABLE_SKILLS: String
+    {static} +IS_OPEN: String
+    {static} +ACCEPTS_DOGS: String
+    {static} +HAS_MEDICAL_STAFF: String
+    {static} +PET_CAPACITY: String
+    --
+    -DataConstants()
+  }
+  interface DataLoader {
+    --
+    +loadUsers(): ArrayList<User>
+    +loadRequests(): ArrayList<ReliefRequest>
+    +loadHurricanes(): ArrayList<Hurricane>
+    +loadShelters(): ArrayList<Shelter>
+  }
+  abstract class DataManager {
+    #filePath: String
+    --
+    +DataManager(String)
+  }
+  interface DataWriter {
+    --
+    +saveUsers(ArrayList<User>): void
+    +saveRequests(ArrayList<ReliefRequest>): void
+    +saveHurricanes(ArrayList<Hurricane>): void
+    +saveShelters(ArrayList<Shelter>): void
+  }
+  class FamilyMember {
+    -name: String
+    -age: int
+    -medicalNote: String
+    --
+    +FamilyMember(String, int, String)
+    +getName(): String
+    +getAge(): int
+    +getMedicalNote(): String
+  }
+  class FileDataManager {
+    -users: ArrayList<User>
+    --
+    +FileDataManager(String)
+    {static} +defaultDataFolder(): String
+    +loadUsers(): ArrayList<User>
+    +loadRequests(): ArrayList<ReliefRequest>
+    +loadHurricanes(): ArrayList<Hurricane>
+    +loadShelters(): ArrayList<Shelter>
+    -parseUser(JSONObject): User
+    -roleOf(JSONObject): String
+    -parseLocation(JSONObject): Location
+    -parseSkills(JSONArray): ArrayList<Skill>
+    -parseFamily(JSONArray): ArrayList<FamilyMember>
+    -parsePets(JSONArray): ArrayList<Pet>
+    +saveUsers(ArrayList<User>): void
+    +saveRequests(ArrayList<ReliefRequest>): void
+    +saveHurricanes(ArrayList<Hurricane>): void
+    +saveShelters(ArrayList<Shelter>): void
+    -userToJson(User): Map<String, Object>
+    -locationToJson(Location): Map<String, Object>
+    -skillsToJson(List<Skill>): List<Object>
+    -familyToJson(List<FamilyMember>): List<Object>
+    -petsToJson(List<Pet>): List<Object>
+    -usersByName(): Map<String, User>
+    {static} -asVictim(User): Victim
+    {static} -usernameOf(User): String
+    {static} -isActive(ReliefRequest): boolean
+    {static} -sameCoordinates(Location, Location): boolean
+    {static} -restoreId(JSONObject, Consumer<UUID>): void
+    {static} -getArray(JSONObject, String): JSONArray
+    -pathOf(String): Path
+    -readArray(String): JSONArray
+    -writeArray(String, List<Object>): void
+    {static} -writeJson(Object, StringBuilder, String): void
+  }
+  class Hurricane {
+    -id: UUID
+    -location: Location
+    -category: int
+    -windSpeed: double
+    -locationHistory: ArrayList<Location>
+    -affectedVictims: ArrayList<Victim>
+    -name: String
+    --
+    +Hurricane(Location, int, double)
+    +getId(): UUID
+    +setId(UUID): void
+    +getName(): String
+    +setName(String): void
+    +getLocation(): Location
+    +getCategory(): int
+    +getWindSpeed(): double
+    +getLocationHistory(): ArrayList<Location>
+    +getAffectedVictims(): ArrayList<Victim>
+    +updateData(Location, int, double): void
+    +calculateDirection(): Vector2
+    +getAffectedArea(double): ArrayList<Location>
+  }
+  class HurricaneTracker {
+    -hurricanes: ArrayList<Hurricane>
+    -dataManager: DataManager
+    --
+    +HurricaneTracker(DataManager)
+    +addHurricane(Hurricane): void
+    +filterByLocation(Location, double): ArrayList<Hurricane>
+    +saveHurricanes(): void
+  }
+  class Location {
+    -address: String
+    -city: String
+    -state: String
+    -zipCode: String
+    -latitude: double
+    -longitude: double
+    {static} -EARTH_RADIUS_MILES: double
+    --
+    +Location(String, String, String, String, double, double)
+    +getAddress(): String
+    +getCity(): String
+    +getState(): String
+    +getZipCode(): String
+    +getLatitude(): double
+    +getLongitude(): double
+    +distanceTo(Location): double
+    +getFullAddress(): String
+    +toAddress(): Address
+  }
+  class Message {
+    -sender: String
+    -text: String
+    -sentAt: LocalDateTime
+    -read: boolean
+    --
+    +Message(String, String, LocalDateTime)
+    +Message(String, String, LocalDateTime, boolean)
+    +isRead(): boolean
+    +markRead(): void
+    +getSender(): String
+    +getText(): String
+    +getSentAt(): LocalDateTime
+  }
+  class PasswordRules {
+    --
+    +PasswordRules()
+    {static} +hasLength(String): boolean
+    {static} +hasUppercase(String): boolean
+    {static} +hasLowercase(String): boolean
+    {static} +hasNumber(String): boolean
+    {static} +hasSpecial(String): boolean
+    {static} +matches(String, String): boolean
+    {static} +check(String): String
+  }
+  class Pet {
+    -name: String
+    -type: String
+    --
+    +Pet(String, String)
+    +getName(): String
+    +getType(): String
+  }
+  class ReliefRequest {
+    -id: UUID
+    -location: Location
+    -status: ReliefRequestStatus
+    -subject: String
+    -body: String
+    -requiredSkills: ArrayList<Skill>
+    -requester: Victim
+    -assignedVolunteer: Volunteer
+    -destinationShelterId: String
+    -peopleCount: int
+    -needsMedical: boolean
+    -medicalNote: String
+    -pets: ArrayList<Pet>
+    -createdAt: LocalDateTime
+    -messages: ArrayList<Message>
+    --
+    +ReliefRequest(Location, String, String, ArrayList<Skill>, Victim)
+    +getId(): UUID
+    +setId(UUID): void
+    +getLocation(): Location
+    +getStatus(): ReliefRequestStatus
+    +getSubject(): String
+    +getBody(): String
+    +getRequiredSkills(): ArrayList<Skill>
+    +getRequester(): Victim
+    +getAssignedVolunteer(): Volunteer
+    +setAssignedVolunteer(Volunteer): void
+    +getDestinationShelterId(): String
+    +setDestinationShelterId(String): void
+    +display(): void
+    +isNear(Location, double): boolean
+    +needsSkill(Skill): boolean
+    +setStatus(ReliefRequestStatus): void
+    +getPeopleCount(): int
+    +setPeopleCount(int): void
+    +needsMedical(): boolean
+    +getMedicalNote(): String
+    +setMedical(boolean, String): void
+    +getCreatedAt(): LocalDateTime
+    +setCreatedAt(LocalDateTime): void
+    +getMessages(): ArrayList<Message>
+    +addMessage(Message): void
+    +getPets(): ArrayList<Pet>
+    +addPet(Pet): void
+  }
+  enum ReliefRequestStatus {
+    OPEN
+    ASSIGNED
+    IN_PROGRESS
+    RESOLVED
+    COMPLETE
+    MODERATOR_REMOVED
+  }
+  class RequestManager {
+    -requests: ArrayList<ReliefRequest>
+    -dataManager: DataManager
+    --
+    +RequestManager(DataManager)
+    +submitRequest(ReliefRequest): void
+    +deleteRequest(ReliefRequest): void
+    +markAsResolved(ReliefRequest): void
+    +completeRequest(ReliefRequest): void
+    +filterBySkill(Skill): ArrayList<ReliefRequest>
+    +filterByLocation(Location, double): ArrayList<ReliefRequest>
+    +getAllRequests(): ArrayList<ReliefRequest>
+    +getOpenRequests(): ArrayList<ReliefRequest>
+    +saveRequests(): void
+  }
+  class Server {
+    {static} -instance: Server
+    -userManager: UserManager
+    -requestManager: RequestManager
+    -hurricaneTracker: HurricaneTracker
+    -shelterManager: ShelterManager
+    {static} +MAX_MESSAGE_LENGTH: int
+    {static} -RECOMMEND_RADIUS: double
+    --
+    -Server(DataManager)
+    {static} +getInstance(DataManager): Server
+    {static} +getInstance(): Server
+    +registerUser(User): boolean
+    +createVictimAccount(String, String, String, Location): boolean
+    +createFamilyAccount(String, String, String, Location, ArrayList<FamilyMember>, ArrayList<Pet>): boolean
+    +createVolunteerAccount(String, String, String, Location, ArrayList<Skill>): boolean
+    -isValidAccount(String, String): boolean
+    +login(String, String): boolean
+    +logout(): void
+    +getCurrentUser(): User
+    +isLoggedIn(): boolean
+    +authenticateUser(String, String): boolean
+    +banUser(User): boolean
+    +submitRequest(ReliefRequest): void
+    +submitRequest(String, String, ArrayList<Skill>): boolean
+    +submitFamilyRequest(String, String, ArrayList<Skill>, String): ReliefRequest
+    +deleteRequest(ReliefRequest): void
+    +markAsResolved(ReliefRequest): void
+    +completeRequest(ReliefRequest): boolean
+    +startRequest(ReliefRequest): boolean
+    +finishRequest(ReliefRequest): boolean
+    -isMyRequest(ReliefRequest): boolean
+    +canMessage(ReliefRequest): boolean
+    +sendMessage(ReliefRequest, String): boolean
+    +unreadCount(ReliefRequest): int
+    +requestsWithUnreadMessages(): ArrayList<ReliefRequest>
+    +markMessagesRead(ReliefRequest): void
+    +setVolunteerAvailable(boolean): void
+    +volunteerForRequest(ReliefRequest): boolean
+    +filterRequestsBySkill(Skill): ArrayList<ReliefRequest>
+    +filterRequestsByLocation(Location, double): ArrayList<ReliefRequest>
+    +getAllRequests(): ArrayList<ReliefRequest>
+    +recommendRequests(): ArrayList<ReliefRequest>
+    +getRecommendationReason(ReliefRequest): String
+    -isRecommended(ReliefRequest): boolean
+    -matchingSkill(ReliefRequest): Skill
+    -distanceTo(ReliefRequest): double
+    -sortByDistance(ArrayList<ReliefRequest>): void
+    +addHurricane(Hurricane): void
+    +filterHurricanesByLocation(Location, double): ArrayList<Hurricane>
+    +addShelter(Shelter): void
+    +filterSheltersByLocation(Location, double): ArrayList<Shelter>
+    +findAvailableShelters(Location, double): ArrayList<Shelter>
+    +getAllShelters(): ArrayList<Shelter>
+    +getMyShelter(): Shelter
+    +findClosestShelter(): Shelter
+    +isSuitable(Shelter, ReliefRequest): boolean
+    +findSuitableShelter(ReliefRequest): Shelter
+    -hasDog(ReliefRequest): boolean
+    -nearestByMiles(ArrayList<Shelter>, Location): Shelter
+    +getDirectionsToShelter(Shelter): String[]
+    +exportTrip(ReliefRequest, Shelter): String
+    -appendDirections(StringBuilder, Location, Location): void
+    +checkInFamily(ReliefRequest): boolean
+    +assignVictimToShelter(Victim, Shelter): boolean
+  }
+  class Shelter {
+    -shelterId: String
+    -name: String
+    -location: Location
+    -capacity: int
+    -currentOccupancy: int
+    -occupants: ArrayList<Victim>
+    -availableSkills: ArrayList<Skill>
+    -isOpen: boolean
+    -acceptsDogs: boolean
+    -hasMedicalStaff: boolean
+    -petCapacity: int
+    -pets: ArrayList<Pet>
+    --
+    +Shelter(String, String, Location, int)
+    +getShelterId(): String
+    +getName(): String
+    +getLocation(): Location
+    +getCapacity(): int
+    +getCurrentOccupancy(): int
+    +getOccupants(): ArrayList<Victim>
+    +getAvailableSkills(): ArrayList<Skill>
+    +isOpen(): boolean
+    +hasSpace(): boolean
+    +getAvailableSpace(): int
+    +hasSpaceFor(int, int): boolean
+    +getPets(): ArrayList<Pet>
+    +addPet(Pet): void
+    +offersSkill(Skill): boolean
+    +checkIn(Victim): boolean
+    +checkOut(Victim): void
+    -groupSize(Victim): int
+    +isNear(Location, double): boolean
+    +setOpen(boolean): void
+    +acceptsDogs(): boolean
+    +setAcceptsDogs(boolean): void
+    +hasMedicalStaff(): boolean
+    +setHasMedicalStaff(boolean): void
+    +getPetCapacity(): int
+    +setPetCapacity(int): void
+  }
+  class ShelterManager {
+    -shelters: ArrayList<Shelter>
+    -dataManager: DataManager
+    --
+    +ShelterManager(DataManager)
+    +addShelter(Shelter): void
+    +removeShelter(Shelter): void
+    +getShelterById(String): Shelter
+    +filterByLocation(Location, double): ArrayList<Shelter>
+    +filterBySkill(Skill): ArrayList<Shelter>
+    +findAvailableShelters(Location, double): ArrayList<Shelter>
+    +assignVictimToShelter(Victim, Shelter): boolean
+    +getAllShelters(): ArrayList<Shelter>
+    +saveShelters(): void
+  }
+  class ShelterStaff {
+    -shelterId: String
+    --
+    +ShelterStaff(String, String, String, Location, String)
+    +getShelterId(): String
+    +canCompleteRequests(): boolean
+  }
+  enum Skill {
+    FOOD
+    SHELTER
+    EVACUATION
+    MEDICAL
+    TRANSPORTATION
+    CHILDCARE
+    WATER
+    DEBRIS_REMOVAL
+    OTHER
+  }
+  class UI {
+    -facade: Server
+    --
+    ~UI()
+    +run(): void
+    +runPracticeScenarios(): void
+    +scenario1(): void
+    +scenario2(): void
+    +scenario3(): void
+    +scenario4(): void
+    +scenario5(): void
+    +scenario6(): void
+    +scenario7(): void
+    +scenario8(): void
+    +scenario9(): void
+    +scenario10(): void
+    +scenario11(): void
+    +carterScenario(): void
+    -printWhereSaved(): void
+    -showSavedState(): void
+    -felixChecksIn(ReliefRequest): void
+    -printShelter(Shelter): void
+    -rosaHelps(ReliefRequest): Shelter
+    -michaelAsksForHelp(): ReliefRequest
+    -printRequest(ReliefRequest): void
+    {static} +main(String[]): void
+  }
+  abstract class User {
+    #id: UUID
+    #username: String
+    #password: String
+    #phoneNumber: String
+    #location: Location
+    #banned: boolean
+    --
+    +User(String, String, String, Location)
+    +login(String, String): boolean
+    +getId(): UUID
+    +setId(UUID): void
+    +getUsername(): String
+    +getPassword(): String
+    +getPhoneNumber(): String
+    +getLocation(): Location
+    +updateLocation(Location): void
+    +isBanned(): boolean
+    +setBanned(boolean): void
+    +getRoleName(): String
+    +canCompleteRequests(): boolean
+  }
+  class UserManager {
+    -users: ArrayList<User>
+    -admins: ArrayList<Admin>
+    -blacklist: ArrayList<User>
+    -currentUser: User
+    -dataManager: DataManager
+    --
+    +UserManager(DataManager)
+    -addSampleUsers(): void
+    +registerUser(User): boolean
+    +authenticateUser(String, String): boolean
+    +logout(): void
+    +getCurrentUser(): User
+    +banUser(User): boolean
+    +isBlacklisted(User): boolean
+    +saveUsers(): void
+  }
+  class Vector2 {
+    #x: double
+    #y: double
+    --
+    +Vector2(double, double)
+    +add(Vector2): Vector2
+    +dot(Vector2): double
+    +getX(): double
+    +getY(): double
+  }
+  class Victim {
+    -activeRequests: ArrayList<ReliefRequest>
+    -affectedByHurricane: Hurricane
+    -familyMembers: ArrayList<FamilyMember>
+    -pets: ArrayList<Pet>
+    --
+    +Victim(String, String, String, Location)
+    +getActiveRequests(): ArrayList<ReliefRequest>
+    +getAffectedByHurricane(): Hurricane
+    +setAffectedByHurricane(Hurricane): void
+    +getFamilyMembers(): ArrayList<FamilyMember>
+    +addFamilyMember(FamilyMember): void
+    +getPets(): ArrayList<Pet>
+    +addPet(Pet): void
+    +createRequest(String, String, ArrayList<Skill>): ReliefRequest
+    +viewRequestStatus(ReliefRequest): ReliefRequestStatus
+  }
+  class Volunteer {
+    -skills: ArrayList<Skill>
+    -travelMiles: int
+    -availableToday: boolean
+    --
+    +Volunteer(String, String, String, Location, ArrayList<Skill>)
+    +getSkills(): ArrayList<Skill>
+    +getTravelMiles(): int
+    +setTravelMiles(int): void
+    +isAvailableToday(): boolean
+    +setAvailableToday(boolean): void
+    +addSkill(Skill): void
+    +volunteerForRequest(ReliefRequest): boolean
+    +completeRequest(ReliefRequest): void
+  }
+}
+
+package com.location #F3F8F1 {
+  class Address {
+    -street: String
+    -city: String
+    -state: String
+    -zip: String
+    --
+    +Address(String, String, String, String)
+    +getStreet(): String
+    +getCity(): String
+    +getState(): String
+    +getZip(): String
+    +getCoordinates(): Coordinates
+    +toString(): String
+  }
+  class Coordinates {
+    -latitude: double
+    -longitude: double
+    --
+    +Coordinates(double, double)
+    +getLatitude(): double
+    +getLongitude(): double
+    +toString(): String
+  }
+  class DirectionStep {
+    {static} +LEFT: int
+    {static} +RIGHT: int
+    {static} +SHARP_LEFT: int
+    {static} +SHARP_RIGHT: int
+    {static} +SLIGHT_LEFT: int
+    {static} +SLIGHT_RIGHT: int
+    {static} +U_TURN: int
+    {static} +ARRIVE: int
+    {static} +KEEP_LEFT: int
+    {static} +KEEP_RIGHT: int
+    -instruction: String
+    -distanceMeters: double
+    -type: int
+    --
+    +DirectionStep(String, double, int)
+    +getInstruction(): String
+    +getDistanceMeters(): double
+    +getType(): int
+  }
+  class Directions {
+    -distanceMeters: double
+    -durationSeconds: double
+    -steps: ArrayList<DirectionStep>
+    -routePoints: ArrayList<Coordinates>
+    --
+    +Directions(double, double, ArrayList<DirectionStep>, ArrayList<Coordinates>)
+    +getDistanceMeters(): double
+    +getDurationSeconds(): double
+    +getSteps(): ArrayList<DirectionStep>
+    +getRoutePoints(): ArrayList<Coordinates>
+  }
+  class DrivingRoute {
+    -startingLocation: MapLocation
+    -endingLocation: MapLocation
+    -routePoints: ArrayList<Coordinates>
+    --
+    +DrivingRoute(MapLocation, MapLocation, ArrayList<Coordinates>)
+    +getStartingLocation(): MapLocation
+    +getEndingLocation(): MapLocation
+    +getRoutePoints(): ArrayList<Coordinates>
+  }
+  class MapLocation {
+    -address: Address
+    -coordinates: Coordinates
+    --
+    +MapLocation(Address, Coordinates)
+    +getAddress(): Address
+    +getCoordinates(): Coordinates
+    +toString(): String
+  }
+  class MapTools {
+    {static} -GEOCODING_URL: String
+    {static} -DIRECTIONS_URL: String
+    {static} -ROUTE_GEOJSON_URL: String
+    {static} -mapTools: MapTools
+    -apiKey: String
+    -httpClient: HttpClient
+    -objectMapper: ObjectMapper
+    --
+    -MapTools()
+    {static} +getInstance(): MapTools
+    +getCoordinates(Address): Coordinates
+    +findClosestAddress(Address, Address[]): Address
+    +getDrivingDirections(Address, Address): String[]
+    -findBestResult(JsonNode): JsonNode
+    -readCoordinates(JsonNode): Coordinates
+    -getDrivingTime(Coordinates, Coordinates): double
+    -getRoute(Coordinates, Coordinates): JsonNode
+    +getDrivingRoute(Address, Address): DrivingRoute
+    -getRoutePoints(Coordinates, Coordinates): ArrayList<Coordinates>
+    +getDirections(Coordinates, Coordinates): Directions
+    -checkForApiKey(): void
+  }
+}
+
+User <|-- Admin
+DataLoader <|.. DataManager
+DataWriter <|.. DataManager
+DataManager <|-- FileDataManager
+User <|-- ShelterStaff
+User <|-- Victim
+User <|-- Volunteer
+Client --> Server
+Client --> User
+FileDataManager --> "*" User
+Hurricane --> "*" Location
+Hurricane --> "*" Victim
+HurricaneTracker --> DataManager
+HurricaneTracker --> "*" Hurricane
+ReliefRequest --> Location
+ReliefRequest *-- "*" Message
+ReliefRequest --> "*" Pet
+ReliefRequest --> ReliefRequestStatus
+ReliefRequest --> "*" Skill
+ReliefRequest --> Victim
+ReliefRequest --> Volunteer
+RequestManager --> DataManager
+RequestManager --> "*" ReliefRequest
+Server --> HurricaneTracker
+Server --> RequestManager
+Server --> ShelterManager
+Server --> UserManager
+Shelter --> Location
+Shelter --> "*" Pet
+Shelter --> "*" Skill
+Shelter --> "*" Victim
+ShelterManager --> DataManager
+ShelterManager --> "*" Shelter
+UI --> Server
+User --> Location
+UserManager --> "*" Admin
+UserManager --> DataManager
+UserManager --> "*" User
+Victim *-- "*" FamilyMember
+Victim --> Hurricane
+Victim --> "*" Pet
+Victim --> "*" ReliefRequest
+Volunteer --> "*" Skill
+Directions --> "*" Coordinates
+Directions --> "*" DirectionStep
+DrivingRoute --> "*" Coordinates
+DrivingRoute --> MapLocation
+MapLocation --> Address
+MapLocation --> Coordinates
+Admin ..> ReliefRequest
+Admin ..> Server
+Hurricane ..> Vector2
+Location ..> Address
+Server ..> Address
+Server ..> MapTools
+ShelterManager ..> Victim
+UserManager ..> Victim
+UserManager ..> Volunteer
+Address ..> Coordinates
+Address ..> MapTools
+MapTools ..> Coordinates
+MapTools ..> DirectionStep
+MapTools ..> Directions
+MapTools ..> DrivingRoute
+MapTools ..> MapLocation
+
+legend right
+  <b>Legend</b>
+  <|--  Inheritance (extends)
+  <|..  Realization (implements)
+  -->   Association (field)
+  ~*--   Composition (owns)
+  ..>   Dependency (uses in code; main ones only)
+  ~* = many (collection), underline = static
+endlegend
+@enduml
