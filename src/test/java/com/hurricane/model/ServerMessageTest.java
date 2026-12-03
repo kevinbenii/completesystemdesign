@@ -25,6 +25,12 @@ import static org.junit.Assert.assertTrue;
 // | message too long               | messages stop at 500 characters                 |
 // | can message, household         | the household sees the message button           |
 // | can message, null request      | null is refused, no crash                       |
+// | new message is unread for them | the other person has a new message to see       |
+// | my own message is not unread   | you are not told about messages you sent        |
+// | opening marks read             | once seen, the message stops counting as new    |
+// | read state is saved            | read messages stay read after a restart         |
+// | inbox lists unread requests    | the home banner finds conversations with news   |
+// | inbox empty when logged out    | nobody logged in has no new messages            |
 // +--------------------------------+-------------------------------------------------+
 //
 // Author: Max Vogel
@@ -122,5 +128,54 @@ public class ServerMessageTest extends ServerTestBase {
     public void testCanMessageNullRequestIsFalse() {
         loginAs(victim);
         assertFalse(server.canMessage(null));
+    }
+
+    // The volunteer writes, then the household logs in
+    private void volunteerSendsThenHouseholdLogsIn() {
+        loginAs(volunteer);
+        server.sendMessage(request, "On my way");
+        server.logout();
+        loginAs(victim);
+    }
+
+    @Test
+    public void testNewMessageIsUnreadForOtherPerson() {
+        volunteerSendsThenHouseholdLogsIn();
+        assertEquals(1, server.unreadCount(request));
+    }
+
+    @Test
+    public void testOwnMessageIsNotUnread() {
+        loginAs(volunteer);
+        server.sendMessage(request, "On my way");
+        assertEquals(0, server.unreadCount(request));
+    }
+
+    @Test
+    public void testMarkMessagesReadClearsUnread() {
+        volunteerSendsThenHouseholdLogsIn();
+        server.markMessagesRead(request);
+        assertEquals(0, server.unreadCount(request));
+    }
+
+    @Test
+    public void testReadStateIsSavedToFile() {
+        volunteerSendsThenHouseholdLogsIn();
+        server.markMessagesRead(request);
+        assertTrue(newDataManager().loadRequests().get(0).getMessages().get(0).isRead());
+    }
+
+    @Test
+    public void testInboxListsRequestWithUnreadMessages() {
+        volunteerSendsThenHouseholdLogsIn();
+        assertEquals(1, server.requestsWithUnreadMessages().size());
+    }
+
+    @Test
+    public void testInboxIsEmptyWhenLoggedOut() {
+        loginAs(volunteer);
+        server.sendMessage(request, "On my way");
+        server.logout();
+        assertEquals(0, server.requestsWithUnreadMessages().size());
     }
 }

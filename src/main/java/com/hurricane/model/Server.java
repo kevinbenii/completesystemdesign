@@ -220,6 +220,39 @@ public class Server {
 		return true;
 	}
 
+	// Messages on this request the logged in user has not opened yet
+	public int unreadCount(ReliefRequest request) {
+		if (!canMessage(request))
+			return 0;
+		int count = 0;
+		for (Message message : request.getMessages()) {
+			if (!message.isRead() && !message.getSender().equals(getCurrentUser().getUsername()))
+				count++;
+		}
+		return count;
+	}
+
+	// The logged in user's conversations that have new messages
+	public ArrayList<ReliefRequest> requestsWithUnreadMessages() {
+		ArrayList<ReliefRequest> unread = new ArrayList<ReliefRequest>();
+		for (ReliefRequest request : getAllRequests()) {
+			if (unreadCount(request) > 0)
+				unread.add(request);
+		}
+		return unread;
+	}
+
+	// The logged in user has opened this conversation, so the other person's messages are read
+	public void markMessagesRead(ReliefRequest request) {
+		if (unreadCount(request) == 0)
+			return;
+		for (Message message : request.getMessages()) {
+			if (!message.getSender().equals(getCurrentUser().getUsername()))
+				message.markRead();
+		}
+		requestManager.saveRequests();
+	}
+
 	/** Logged in volunteer pauses or resumes new matches and saves */
 	public void setVolunteerAvailable(boolean available) {
 		if (!(getCurrentUser() instanceof Volunteer))

@@ -2,6 +2,7 @@ package com.controllers;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
 
 import com.hurricane.model.Message;
 import com.hurricane.model.ReliefRequest;
@@ -16,12 +17,15 @@ import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
+import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 
 // Messages between a household and the volunteer helping them, for the selected request
 public class MessagesController {
     private static final DateTimeFormatter TIME = DateTimeFormatter.ofPattern("h:mm a");
     private static final DateTimeFormatter DAY_AND_TIME = DateTimeFormatter.ofPattern("MMM d, h:mm a");
+    private static final String ICON_MESSAGE = "M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z";
 
     // The screen to go back to: request details for a household, the task for a volunteer
     private static String backScreen = "home";
@@ -56,7 +60,52 @@ public class MessagesController {
             return;
         }
         withLabel.setText("With " + otherPerson() + " · " + request.getSubject());
+        // Opening the conversation means the new messages have been seen
+        Server.getInstance().markMessagesRead(request);
         showMessages();
+    }
+
+    // Adds a "New message from ..." banner to the holder for each conversation with unread
+    // messages. Tapping one opens that conversation; Back returns to backTo.
+    public static void showInbox(VBox holder, String backTo) {
+        holder.getChildren().clear();
+        Server server = Server.getInstance();
+        for (ReliefRequest request : server.requestsWithUnreadMessages()) {
+            int count = server.unreadCount(request);
+            ArrayList<Message> messages = request.getMessages();
+            Message newest = messages.get(messages.size() - 1);
+
+            Label title = new Label((count == 1 ? "New message from " : count + " new messages from ")
+                    + newest.getSender());
+            title.setWrapText(true);
+            title.getStyleClass().add("inbox-title");
+            String preview = newest.getText().length() > 70 ? newest.getText().substring(0, 70) + "…"
+                    : newest.getText();
+            Label text = new Label("\"" + preview + "\"");
+            text.setWrapText(true);
+            text.getStyleClass().add("inbox-text");
+            VBox words = new VBox(2, title, text);
+            HBox.setHgrow(words, Priority.ALWAYS);
+
+            StackPane icon = new StackPane(UiHelper.icon(ICON_MESSAGE, "white"));
+            icon.getStyleClass().add("inbox-icon");
+            HBox banner = new HBox(12, icon, words, UiHelper.icon(UiHelper.ICON_CHEVRON, "#0B3C5D"));
+            banner.setAlignment(Pos.CENTER_LEFT);
+            banner.getStyleClass().add("inbox-banner");
+            banner.setOnMouseClicked(event -> {
+                App.setSelectedRequest(request);
+                open(backTo);
+            });
+            holder.getChildren().add(banner);
+        }
+        holder.setVisible(!holder.getChildren().isEmpty());
+        holder.setManaged(!holder.getChildren().isEmpty());
+    }
+
+    // Button text like "Message volunteer · 2 new"
+    public static String buttonText(String text, ReliefRequest request) {
+        int count = Server.getInstance().unreadCount(request);
+        return count == 0 ? text : text + " · " + count + " new";
     }
 
     // The other side of the conversation
@@ -91,7 +140,7 @@ public class MessagesController {
         time.getStyleClass().add("message-time");
         VBox box = new VBox(4, text, time);
         box.setAlignment(mine ? Pos.CENTER_RIGHT : Pos.CENTER_LEFT);
-        HBox.setHgrow(box, javafx.scene.layout.Priority.ALWAYS);
+        HBox.setHgrow(box, Priority.ALWAYS);
         box.setMaxWidth(Double.MAX_VALUE);
         return box;
     }

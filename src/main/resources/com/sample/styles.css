@@ -897,3 +897,32 @@
     -fx-border-color: #DDE5EC transparent transparent transparent;
     -fx-padding: 12 24 16 24;
 }
+
+.inbox-banner {
+    -fx-background-color: #E3ECF3;
+    -fx-border-color: #0B3C5D;
+    -fx-border-radius: 14;
+    -fx-background-radius: 14;
+    -fx-padding: 12 16 12 12;
+    -fx-cursor: hand;
+}
+
+.inbox-icon {
+    -fx-background-color: #0B3C5D;
+    -fx-background-radius: 999;
+    -fx-min-width: 40px;
+    -fx-min-height: 40px;
+    -fx-max-width: 40px;
+    -fx-max-height: 40px;
+}
+
+.inbox-title {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #0B3C5D;
+}
+
+.inbox-text {
+    -fx-font-size: 15px;
+    -fx-text-fill: #14202B;
+}

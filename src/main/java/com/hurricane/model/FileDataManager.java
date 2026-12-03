@@ -113,7 +113,7 @@ public class FileDataManager extends DataManager {
 			for (Object saved : getArray(json, MESSAGES)) {
 				JSONObject message = (JSONObject) saved;
 				request.addMessage(new Message((String) message.get(SENDER), (String) message.get(TEXT),
-						LocalDateTime.parse((String) message.get(SENT_AT))));
+						LocalDateTime.parse((String) message.get(SENT_AT)), Boolean.TRUE.equals(message.get(READ))));
 			}
 
 			// assignedVolunteer is null in the file until someone takes the request
@@ -342,6 +342,7 @@ public class FileDataManager extends DataManager {
 				messageJson.put(SENDER, message.getSender());
 				messageJson.put(TEXT, message.getText());
 				messageJson.put(SENT_AT, message.getSentAt().toString());
+				messageJson.put(READ, message.isRead());
 				messages.add(messageJson);
 			}
 			json.put(MESSAGES, messages);

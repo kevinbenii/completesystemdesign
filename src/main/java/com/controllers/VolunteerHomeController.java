@@ -17,6 +17,8 @@ public class VolunteerHomeController {
     @FXML
     private Label greetingLabel;
     @FXML
+    private VBox inboxHolder;
+    @FXML
     private StormCardController stormController;
     @FXML
     private VolunteerNavController navController;
@@ -43,6 +45,7 @@ public class VolunteerHomeController {
         }
         volunteer = (Volunteer) Server.getInstance().getCurrentUser();
         greetingLabel.setText("Hello, " + volunteer.getUsername());
+        MessagesController.showInbox(inboxHolder, "volunteer_home");
         radiusLabel.setText("Within " + volunteer.getTravelMiles() + " miles of " + volunteer.getLocation().getCity()
                 + ", " + volunteer.getLocation().getState());
 

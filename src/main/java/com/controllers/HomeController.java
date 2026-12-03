@@ -15,6 +15,8 @@ public class HomeController {
     @FXML
     private Label greetingLabel;
     @FXML
+    private VBox inboxHolder;
+    @FXML
     private StormCardController stormController;
     @FXML
     private Label countLabel;
@@ -34,6 +36,7 @@ public class HomeController {
             return;
         }
         greetingLabel.setText("Hello, " + user.getUsername());
+        MessagesController.showInbox(inboxHolder, "home");
 
         Hurricane storm = UiHelper.findStorm(user);
         if (storm != null) {

@@ -18,6 +18,7 @@
                </fx:define>
                <Label fx:id="greetingLabel" styleClass="title" text="Hello" />
                <Label styleClass="subtitle" text="Small actions. Meaningful relief." />
+               <VBox fx:id="inboxHolder" managed="false" spacing="10" visible="false" />
                <fx:include fx:id="storm" source="storm_card.fxml" />
                <Button fx:id="matchedButton" managed="false" maxWidth="Infinity" onAction="#handleMatched" styleClass="navy-button" text="View matched request" visible="false" />
                <HBox spacing="12">

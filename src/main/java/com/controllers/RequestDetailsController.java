@@ -67,6 +67,7 @@ public class RequestDetailsController {
 
         // Messaging opens up once a volunteer is assigned
         boolean canMessage = Server.getInstance().canMessage(request);
+        messageButton.setText(MessagesController.buttonText("Message volunteer", request));
         messageButton.setVisible(canMessage);
         messageButton.setManaged(canMessage);
 

@@ -59,6 +59,7 @@ public final class DataConstants {
 	public static final String SENDER = "sender";
 	public static final String TEXT = "text";
 	public static final String SENT_AT = "sentAt";
+	public static final String READ = "read";
 
 	// Hurricanes
 	public static final String CATEGORY = "category";

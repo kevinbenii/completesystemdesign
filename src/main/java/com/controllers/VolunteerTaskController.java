@@ -65,7 +65,7 @@ public class VolunteerTaskController {
                 + (request.needsMedical() ? "\nMedical note: " + request.getMedicalNote() : ""));
         infoCard.getStyleClass().add(status == ReliefRequestStatus.ASSIGNED ? "info-card-orange" : "info-card-navy");
         callButton.setText("Call " + who);
-        messageButton.setText("Message " + who);
+        messageButton.setText(MessagesController.buttonText("Message " + who, request));
         boolean canMessage = Server.getInstance().canMessage(request);
         messageButton.setVisible(canMessage);
         messageButton.setManaged(canMessage);
