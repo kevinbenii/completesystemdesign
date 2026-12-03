@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.net.URL?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane styleClass="screen" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.VolunteerTasksController">
+   <center>
+      <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="screen-scroll">
+         <content>
+            <VBox spacing="16" styleClass="screen">
+               <padding>
+                  <Insets bottom="20" left="20" right="20" top="24" />
+               </padding>
+               <fx:define>
+                  <ToggleGroup fx:id="tabs" />
+               </fx:define>
+               <Label styleClass="title" text="My tasks" />
+               <Label fx:id="subtitleLabel" styleClass="subtitle" />
+               <HBox spacing="12">
+                  <ToggleButton fx:id="activeTab" maxWidth="Infinity" onAction="#handleTab" selected="true" styleClass="pill-toggle" text="Active" toggleGroup="$tabs" HBox.hgrow="ALWAYS" />
+                  <ToggleButton fx:id="doneTab" maxWidth="Infinity" onAction="#handleTab" styleClass="pill-toggle" text="Completed" toggleGroup="$tabs" HBox.hgrow="ALWAYS" />
+               </HBox>
+               <VBox fx:id="taskList" spacing="12" />
+               <Label fx:id="emptyLabel" managed="false" styleClass="subtitle" visible="false" wrapText="true" />
+               <VBox spacing="6" styleClass="location-card">
+                  <Label fx:id="tipTitle" styleClass="banner-title" wrapText="true" />
+                  <Label fx:id="tipText" styleClass="subtitle" wrapText="true" />
+               </VBox>
+            </VBox>
+         </content>
+      </ScrollPane>
+   </center>
+   <bottom>
+      <fx:include fx:id="nav" source="volunteer_nav.fxml" />
+   </bottom>
+   <stylesheets>
+      <URL value="@styles.css" />
+   </stylesheets>
+</BorderPane>

@@ -802,3 +802,68 @@
 .rule-met {
     -fx-text-fill: white;
 }
+
+/* Volunteer screens */
+.urgent-text {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #B91C1C;
+}
+
+.type-text {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #0B3C5D;
+}
+
+.phone-text {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #0B3C5D;
+}
+
+.info-card-urgent {
+    -fx-border-color: #DDE5EC #DDE5EC #DDE5EC #B91C1C;
+    -fx-border-width: 1 1 1 5;
+}
+
+.info-card-orange {
+    -fx-border-color: #DDE5EC #DDE5EC #DDE5EC #C2410C;
+    -fx-border-width: 1 1 1 5;
+}
+
+.check-circle {
+    -fx-min-width: 64;
+    -fx-min-height: 64;
+    -fx-max-width: 64;
+    -fx-max-height: 64;
+    -fx-background-color: #DCFCE7;
+    -fx-background-radius: 32;
+    -fx-border-color: #15803D;
+    -fx-border-width: 2;
+    -fx-border-radius: 32;
+}
+
+.check-icon {
+    -fx-fill: transparent;
+    -fx-stroke: #15803D;
+    -fx-stroke-width: 4;
+    -fx-stroke-line-cap: round;
+    -fx-stroke-line-join: round;
+}
+
+.chip-icon {
+    -fx-fill: transparent;
+    -fx-stroke: #0B3C5D;
+    -fx-stroke-width: 2;
+    -fx-stroke-line-cap: round;
+    -fx-stroke-line-join: round;
+}
+
+.done-icon {
+    -fx-fill: transparent;
+    -fx-stroke: #15803D;
+    -fx-stroke-width: 2;
+    -fx-stroke-line-cap: round;
+    -fx-stroke-line-join: round;
+}

@@ -114,17 +114,7 @@ public class RequestDetailsController {
 
     /** Like "3 people · 1 dog · Medical needs noted" */
     private String householdText() {
-        int people = Math.max(1, request.getPeopleCount());
-        String text = people + (people == 1 ? " person" : " people");
-        if (!request.getPets().isEmpty()) {
-            Pet first = request.getPets().get(0);
-            int count = request.getPets().size();
-            text += " · " + count + " " + (count == 1 ? first.getType().toLowerCase() : "pets");
-        }
-        if (request.needsMedical()) {
-            text += " · Medical needs noted";
-        }
-        return text;
+        return UiHelper.householdText(request) + (request.needsMedical() ? " · Medical needs noted" : "");
     }
 
     /** The four-step timeline */

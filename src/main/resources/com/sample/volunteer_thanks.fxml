@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.net.URL?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.SVGPath?>
+
+<ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="screen-scroll" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.VolunteerThanksController">
+   <content>
+      <VBox spacing="12" styleClass="screen">
+         <padding>
+            <Insets bottom="32" left="24" right="24" top="24" />
+         </padding>
+         <StackPane maxWidth="64" styleClass="check-circle">
+            <SVGPath content="M20 6L9 17l-5-5" styleClass="check-icon" />
+         </StackPane>
+         <Label fx:id="thanksLabel" styleClass="title" wrapText="true" />
+         <Label fx:id="subtitleLabel" styleClass="subtitle" wrapText="true" />
+         <VBox spacing="8" styleClass="info-card, info-card-green">
+            <Label fx:id="titleLabel" styleClass="request-title" wrapText="true" />
+            <Label fx:id="codeLabel" styleClass="available-text" />
+            <Label fx:id="peopleLabel" styleClass="details-text" />
+            <Label fx:id="whoLabel" styleClass="details-text" wrapText="true" />
+         </VBox>
+         <VBox spacing="10" styleClass="info-card">
+            <Label styleClass="request-title" text="Your progress" />
+            <Label graphicTextGap="10" styleClass="step-done-text" text="Assigned">
+               <graphic>
+                  <SVGPath content="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z M9 12l2 2 4-4" styleClass="done-icon" />
+               </graphic>
+            </Label>
+            <Label graphicTextGap="10" styleClass="step-done-text" text="In progress">
+               <graphic>
+                  <SVGPath content="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z M9 12l2 2 4-4" styleClass="done-icon" />
+               </graphic>
+            </Label>
+            <Label graphicTextGap="10" styleClass="step-done-text" text="Complete">
+               <graphic>
+                  <SVGPath content="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z M9 12l2 2 4-4" styleClass="done-icon" />
+               </graphic>
+            </Label>
+         </VBox>
+         <Button maxWidth="Infinity" onAction="#handleCompleted" styleClass="navy-button" text="View completed tasks" />
+         <Button maxWidth="Infinity" onAction="#handleHome" styleClass="outline-button" text="Back to Home" />
+      </VBox>
+   </content>
+   <stylesheets>
+      <URL value="@styles.css" />
+   </stylesheets>
+</ScrollPane>

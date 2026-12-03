@@ -19,6 +19,7 @@
                <Label fx:id="greetingLabel" styleClass="title" text="Hello" />
                <Label styleClass="subtitle" text="Small actions. Meaningful relief." />
                <fx:include fx:id="storm" source="storm_card.fxml" />
+               <Button fx:id="matchedButton" managed="false" maxWidth="Infinity" onAction="#handleMatched" styleClass="navy-button" text="View matched request" visible="false" />
                <HBox spacing="12">
                   <ToggleButton fx:id="matchTab" maxWidth="Infinity" onAction="#handleTab" selected="true" styleClass="pill-toggle" text="Matches my skills" toggleGroup="$tabs" HBox.hgrow="ALWAYS" />
                   <ToggleButton fx:id="allTab" maxWidth="Infinity" onAction="#handleTab" styleClass="pill-toggle" text="All nearby" toggleGroup="$tabs" HBox.hgrow="ALWAYS" />

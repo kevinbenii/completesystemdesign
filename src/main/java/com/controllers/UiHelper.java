@@ -1,5 +1,7 @@
 package com.controllers;
 
+import java.time.Duration;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.function.Predicate;
 
@@ -59,6 +61,48 @@ public final class UiHelper {
     /** Short code for a request, like #HR-2A4F */
     public static String requestCode(ReliefRequest request) {
         return "#HR-" + request.getId().toString().substring(0, 4).toUpperCase();
+    }
+
+    /** Like "3 people · 1 dog" */
+    public static String householdText(ReliefRequest request) {
+        int people = Math.max(1, request.getPeopleCount());
+        String text = people + (people == 1 ? " person" : " people");
+        if (!request.getPets().isEmpty()) {
+            int count = request.getPets().size();
+            text += " · " + count + " " + (count == 1 ? request.getPets().get(0).getType().toLowerCase() : "pets");
+        }
+        return text;
+    }
+
+    /** Like "12 min ago", or empty if the request has no submit time */
+    public static String timeAgo(ReliefRequest request) {
+        if (request.getCreatedAt() == null) {
+            return "";
+        }
+        long minutes = Duration.between(request.getCreatedAt(), LocalDateTime.now()).toMinutes();
+        if (minutes < 1) {
+            return "just now";
+        }
+        if (minutes < 60) {
+            return minutes + " min ago";
+        }
+        return minutes < 1440 ? minutes / 60 + " h ago" : minutes / 1440 + " days ago";
+    }
+
+    /** Name of the household that sent the request */
+    public static String requesterName(ReliefRequest request) {
+        return request.getRequester() == null ? "Household" : request.getRequester().getUsername();
+    }
+
+    /** Shows the household's phone number (this app cannot place calls) */
+    public static void showCall(ReliefRequest request) {
+        if (request.getRequester() == null) {
+            return;
+        }
+        Alert alert = new Alert(Alert.AlertType.INFORMATION, "Call " + requesterName(request) + " at "
+                + request.getRequester().getPhoneNumber());
+        alert.setHeaderText(null);
+        alert.showAndWait();
     }
 
     /** The hurricane that affects this user, or the nearest one within 500 miles */

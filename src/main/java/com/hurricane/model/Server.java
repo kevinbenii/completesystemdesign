@@ -169,6 +169,30 @@ public class Server {
 		return true;
 	}
 
+	/** Logged in volunteer starts a request they took */
+	public boolean startRequest(ReliefRequest request) {
+		if (!isMyRequest(request) || request.getStatus() != ReliefRequestStatus.ASSIGNED)
+			return false;
+		request.setStatus(ReliefRequestStatus.IN_PROGRESS);
+		requestManager.saveRequests();
+		return true;
+	}
+
+	/** Logged in volunteer finishes a request they are working on */
+	public boolean finishRequest(ReliefRequest request) {
+		if (!isMyRequest(request) || request.getStatus() != ReliefRequestStatus.IN_PROGRESS)
+			return false;
+		requestManager.completeRequest(request);
+		requestManager.saveRequests();
+		return true;
+	}
+
+	//True if the logged in volunteer took this request
+	private boolean isMyRequest(ReliefRequest request) {
+		return request != null && getCurrentUser() instanceof Volunteer && request.getAssignedVolunteer() != null
+				&& request.getAssignedVolunteer().getUsername().equals(getCurrentUser().getUsername());
+	}
+
 	/** Logged in volunteer pauses or resumes new matches and saves */
 	public void setVolunteerAvailable(boolean available) {
 		if (!(getCurrentUser() instanceof Volunteer))

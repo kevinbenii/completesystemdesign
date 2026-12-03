@@ -3,6 +3,7 @@ package com.controllers;
 import java.util.ArrayList;
 
 import com.hurricane.model.*;
+import com.sample.App;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -29,6 +30,8 @@ public class VolunteerHomeController {
     private Label emptyLabel;
     @FXML
     private Label radiusLabel;
+    @FXML
+    private Button matchedButton;
 
     private Volunteer volunteer;
 
@@ -47,7 +50,15 @@ public class VolunteerHomeController {
         if (storm != null) {
             stormController.show(storm);
         }
+        matchedButton.setVisible(hasActiveTask());
+        matchedButton.setManaged(hasActiveTask());
         showRequests();
+    }
+
+    /** Opens My tasks */
+    @FXML
+    private void handleMatched() {
+        VolunteerTasksController.open(false);
     }
 
     /** Switches between "Matches my skills" and "All nearby" */
@@ -97,8 +108,9 @@ public class VolunteerHomeController {
         title.setWrapText(true);
 
         int people = Math.max(1, request.getPeopleCount());
+        String ago = UiHelper.timeAgo(request);
         Label meta = new Label(String.format("%.1f mi · %d %s", miles(request), people,
-                people == 1 ? "person" : "people"));
+                people == 1 ? "person" : "people") + (ago.isEmpty() ? "" : " · " + ago));
         meta.getStyleClass().add("member-detail");
 
         Label chip = new Label(urgent ? "High priority" : open ? "Needs help" : "Volunteer assigned");
@@ -110,7 +122,31 @@ public class VolunteerHomeController {
 
         VBox card = new VBox(8, title, meta, chip, note);
         card.getStyleClass().addAll("request-card", "request-card-" + kind);
+        // Open requests can be accepted; this volunteer's own tasks open the task screen
+        if (open || isMine(request)) {
+            card.setOnMouseClicked(e -> {
+                App.setSelectedRequest(request);
+                App.show(open ? "volunteer_request" : "volunteer_task");
+            });
+        }
         return card;
+    }
+
+    /** True when this volunteer has a request assigned or in progress */
+    private boolean hasActiveTask() {
+        for (ReliefRequest request : Server.getInstance().getAllRequests()) {
+            boolean active = request.getStatus() == ReliefRequestStatus.ASSIGNED
+                    || request.getStatus() == ReliefRequestStatus.IN_PROGRESS;
+            if (active && isMine(request)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private boolean isMine(ReliefRequest request) {
+        return request.getAssignedVolunteer() != null
+                && request.getAssignedVolunteer().getUsername().equals(volunteer.getUsername());
     }
 
     private double miles(ReliefRequest request) {

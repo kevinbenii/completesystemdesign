@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.net.URL?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.SVGPath?>
+
+<BorderPane styleClass="screen" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.VolunteerTaskController">
+   <center>
+      <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="screen-scroll">
+         <content>
+            <VBox spacing="12" styleClass="screen">
+               <padding>
+                  <Insets bottom="20" left="24" right="24" top="16" />
+               </padding>
+               <Button alignment="CENTER_LEFT" onAction="#handleBack" styleClass="back-link" text="←  My tasks" />
+               <Label fx:id="titleLabel" styleClass="title" wrapText="true" />
+               <HBox>
+                  <Label fx:id="statusLabel" graphicTextGap="8" styleClass="status-pill, status-pill-active">
+                     <graphic>
+                        <SVGPath content="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2 M9 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8z M16 11l2 2 4-4" styleClass="chip-icon" />
+                     </graphic>
+                  </Label>
+               </HBox>
+               <VBox fx:id="infoCard" spacing="8" styleClass="info-card">
+                  <Label fx:id="whoLabel" styleClass="request-title" wrapText="true" />
+                  <Label fx:id="addressLabel" styleClass="details-text" wrapText="true" />
+                  <Label fx:id="notesLabel" styleClass="member-detail" wrapText="true" />
+               </VBox>
+               <VBox spacing="10" styleClass="info-card">
+                  <Label styleClass="request-title" text="Your progress" />
+                  <Label fx:id="step1" graphicTextGap="10" text="Assigned" />
+                  <Label fx:id="step2" graphicTextGap="10" text="In progress" />
+                  <Label fx:id="step3" graphicTextGap="10" text="Complete" />
+               </VBox>
+               <Label fx:id="errorLabel" managed="false" styleClass="error-label" visible="false" wrapText="true" />
+               <Button fx:id="actionButton" maxWidth="Infinity" onAction="#handleAction" styleClass="navy-button" />
+               <Button fx:id="callButton" maxWidth="Infinity" onAction="#handleCall" styleClass="outline-button" />
+            </VBox>
+         </content>
+      </ScrollPane>
+   </center>
+   <bottom>
+      <fx:include fx:id="nav" source="volunteer_nav.fxml" />
+   </bottom>
+   <stylesheets>
+      <URL value="@styles.css" />
+   </stylesheets>
+</BorderPane>

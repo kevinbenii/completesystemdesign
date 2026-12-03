@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.net.URL?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.SVGPath?>
+
+<ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="screen-scroll" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.VolunteerMatchedController">
+   <content>
+      <VBox spacing="12" styleClass="screen">
+         <padding>
+            <Insets bottom="32" left="24" right="24" top="24" />
+         </padding>
+         <StackPane maxWidth="64" styleClass="check-circle">
+            <SVGPath content="M20 6L9 17l-5-5" styleClass="check-icon" />
+         </StackPane>
+         <Label styleClass="title" text="You're matched!" />
+         <Label fx:id="subtitleLabel" styleClass="subtitle" wrapText="true" />
+         <VBox spacing="8" styleClass="info-card, info-card-green">
+            <Label fx:id="titleLabel" styleClass="request-title" wrapText="true" />
+            <Label fx:id="whoLabel" styleClass="member-detail" />
+            <Label fx:id="addressLabel" styleClass="details-text" wrapText="true" />
+            <Label fx:id="phoneLabel" styleClass="phone-text" />
+         </VBox>
+         <Button fx:id="callButton" maxWidth="Infinity" onAction="#handleCall" styleClass="outline-button" />
+         <Button maxWidth="Infinity" onAction="#handleViewTasks" styleClass="navy-button" text="View my tasks" />
+         <Label styleClass="member-detail" text="Keep household contact information private." wrapText="true" />
+      </VBox>
+   </content>
+   <stylesheets>
+      <URL value="@styles.css" />
+   </stylesheets>
+</ScrollPane>

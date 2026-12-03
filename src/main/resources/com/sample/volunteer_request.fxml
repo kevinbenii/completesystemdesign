@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.net.URL?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.SVGPath?>
+
+<ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="screen-scroll" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.VolunteerRequestController">
+   <content>
+      <VBox spacing="12" styleClass="screen">
+         <padding>
+            <Insets bottom="32" left="24" right="24" top="16" />
+         </padding>
+         <Button alignment="CENTER_LEFT" onAction="#handleBack" styleClass="back-link" text="←  Matches" />
+         <Label fx:id="titleLabel" styleClass="title" wrapText="true" />
+         <VBox fx:id="infoCard" spacing="8" styleClass="info-card">
+            <Label fx:id="priorityLabel" styleClass="type-text" />
+            <Label fx:id="detailsLabel" styleClass="details-text" wrapText="true" />
+            <Label fx:id="householdLabel" styleClass="member-detail" />
+            <Label fx:id="medicalLabel" managed="false" styleClass="member-detail" visible="false" wrapText="true" />
+         </VBox>
+         <VBox spacing="8" styleClass="location-card">
+            <SVGPath content="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z M12 7a3 3 0 1 0 0 6 3 3 0 0 0 0-6z" styleClass="nav-icon" />
+            <Label fx:id="placeLabel" styleClass="location-title" wrapText="true" />
+            <Label styleClass="member-detail" text="Exact address shown after you accept" />
+         </VBox>
+         <Label fx:id="submittedLabel" styleClass="member-detail" />
+         <Label fx:id="errorLabel" managed="false" styleClass="error-label" visible="false" wrapText="true" />
+         <Button fx:id="acceptButton" maxWidth="Infinity" onAction="#handleAccept" styleClass="primary-button" text="Accept request" />
+         <Button maxWidth="Infinity" onAction="#handleBack" styleClass="outline-button" text="Not now" />
+      </VBox>
+   </content>
+   <stylesheets>
+      <URL value="@styles.css" />
+   </stylesheets>
+</ScrollPane>
