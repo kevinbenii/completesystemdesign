@@ -58,7 +58,11 @@ mvn test
 
 ## Presentation
 
-[![Presentation Vodeo](docs/images/video.png)Presentation Video](https://youtu.be/tpC1dRwaaWc)
+[![Presentation Video](docs/images/video.png)Presentation Video](https://youtu.be/tpC1dRwaaWc)
+
+## GUI Walkthrough
+
+[![GUI Walkthrough Video](docs/images/video.png)GUI Walkthrough Video](https://youtu.be/UrnvAgf0Tps)
 
 
 ## Our Team
