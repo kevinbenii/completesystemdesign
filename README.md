@@ -68,3 +68,8 @@ mvn test
 | Jon Luu       | Head Designer |
 | Kevin Beni    | Scrum Master  |
 | Max Vogel     | Dev Lead      | 
+
+
+
+
+YOUTUBE GUI DEMO LINK: https://youtu.be/vhB4DbnHRXQ
