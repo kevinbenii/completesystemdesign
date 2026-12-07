@@ -12,7 +12,7 @@ Think of it as **mission control for disaster relief**. Less panic, more coordin
 ![requirements spreadsheet](docs/images/spreadsheet.png) [Requirements Spreadsheet](docs/spreadsheet.pdf)
 
 ## Code Design
-![uml class diagram](docs/images/uml-class.png) [UML Class Diagram](docs/uml-class-diagram.pdf)
+[![uml class diagram](docs/images/uml-class.png)](docs/uml-class-diagram.pdf) [UML Class Diagram](docs/uml-class-diagram.pdf)
 
 ![uml sequence diagram](docs/images/uml-sequence.png) [UML Sequence Diagram 1](docs/sequence1.pdf)
 
@@ -25,22 +25,6 @@ Think of it as **mission control for disaster relief**. Less panic, more coordin
 ### What you need
 - Java 21 or newer
 - [Maven](https://maven.apache.org/download.cgi)
-- A free [openrouteservice](https://openrouteservice.org/dev/#/signup) API key for the map, shelter directions and address lookup. The rest of the app works without it.
-
-### Set the API key
-Set `MAP_API_KEY` in the terminal you run the app from.
-
-Windows (PowerShell):
-```
-$env:MAP_API_KEY = "your-key-here"
-```
-
-macOS / Linux:
-```
-export MAP_API_KEY="your-key-here"
-```
-
-In VS Code you can instead put `MAP_API_KEY=your-key-here` in a `.env` file in the project folder and use the **Run App** launch option. The `.env` file is ignored by git.
 
 ### Start the app
 From the project folder:
